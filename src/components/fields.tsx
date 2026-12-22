@@ -1,4 +1,4 @@
-import { type ChangeEvent, type ReactNode, useId } from "react";
+import { type ChangeEvent, type FocusEventHandler, type HTMLInputTypeAttribute, type KeyboardEventHandler, type ReactNode, type Ref, useId } from "react";
 import { CheckIcon, TagIcon } from "./icons.js";
 
 /**
@@ -40,8 +40,8 @@ export interface NumberFieldProps {
   /** Exactly what the diver typed. The field never reformats, rounds, or pads it. */
   readonly value: string;
   readonly onChange?: (raw: string) => void;
-  /** The unit shown after the value, for example "mV". */
-  readonly unit: string;
+  /** The unit shown after the value, for example "mV". Leave it out for a plain count. */
+  readonly unit?: string;
   /** The unit in words, for assistive technology, for example "millivolts". */
   readonly unitName?: string;
   readonly hint?: ReactNode;
@@ -67,6 +67,18 @@ export interface NumberFieldProps {
    * under the whole group, so they carry the field's label.
    */
   readonly grouped?: boolean;
+  /**
+   * The value can be below zero, for example a temperature. The decimal keypad on an iPhone has no
+   * minus key, so this field opens the full keyboard.
+   */
+  readonly signed?: boolean;
+  /** An example, never a value: it is gone once something is typed. */
+  readonly placeholder?: string;
+  readonly onBlur?: FocusEventHandler<HTMLInputElement>;
+  readonly onFocus?: FocusEventHandler<HTMLInputElement>;
+  readonly onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
+  /** The input itself, for example to move focus to it. */
+  readonly ref?: Ref<HTMLInputElement>;
 }
 
 /** Readings side by side, as the instrument shows them, with what each one says of itself beneath. */
@@ -78,7 +90,7 @@ export function ReadingGroup({ count, children }: { readonly count: number; read
  * A reading. A text input with a decimal keypad on phones, so what is typed is what is stored:
  * no number spinner, no locale reformatting, no rounding.
  */
-export function NumberField({ label, value, onChange, unit, unitName, hint, hintedBy, flag, flagTone = "alert", required, disabled, name, mark, maxLength, grouped = false }: NumberFieldProps) {
+export function NumberField({ label, value, onChange, unit, unitName, hint, hintedBy, flag, flagTone = "alert", required, disabled, name, mark, maxLength, grouped = false, signed = false, placeholder, onBlur, onFocus, onKeyDown, ref }: NumberFieldProps) {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const flagId = `${id}-flag`;
@@ -88,7 +100,7 @@ export function NumberField({ label, value, onChange, unit, unitName, hint, hint
       <div className="bf-number" data-disabled={disabled ? "" : undefined} data-required={required ? "" : undefined}>
         <label className="bf-field__label" htmlFor={id}>
           <span>{label}</span>
-          <span className="bf-sr-only">, in {unitName ?? unit}</span>
+          {(unitName ?? unit) !== undefined && <span className="bf-sr-only">, in {unitName ?? unit}</span>}
           {required && <span className="bf-field__required">Required</span>}
         </label>
         <div className="bf-number__entry">
@@ -101,17 +113,22 @@ export function NumberField({ label, value, onChange, unit, unitName, hint, hint
             disabled={disabled}
             enterKeyHint="done"
             id={id}
-            inputMode="decimal"
+            inputMode={signed ? "text" : "decimal"}
             maxLength={maxLength}
             name={name}
+            onBlur={onBlur}
             onChange={(event: ChangeEvent<HTMLInputElement>) => onChange?.(event.target.value)}
+            onFocus={onFocus}
+            onKeyDown={onKeyDown}
+            placeholder={placeholder}
             readOnly={!onChange}
+            ref={ref}
             required={required}
             spellCheck={false}
             type="text"
             value={value}
           />
-          <span aria-hidden="true" className="bf-number__unit">{unit}</span>
+          {unit !== undefined && <span aria-hidden="true" className="bf-number__unit">{unit}</span>}
         </div>
       </div>
       {(mark || hint || flag) && (
@@ -146,9 +163,19 @@ export interface TextFieldProps {
   readonly name?: string;
   /** Marks a field this app added. */
   readonly mark?: FieldMarkView;
+  /** The kind of single line, which sets the keyboard on a phone, for example "email". */
+  readonly type?: Extract<HTMLInputTypeAttribute, "text" | "email" | "url" | "tel" | "search">;
+  /** What the browser may fill in, for example "email". */
+  readonly autoComplete?: string;
+  /** The height of a multiline field, in lines. */
+  readonly rows?: number;
+  /** Shown to read, select and copy, not to change. */
+  readonly readOnly?: boolean;
+  /** The input, or the textarea when multiline. */
+  readonly ref?: Ref<HTMLInputElement | HTMLTextAreaElement>;
 }
 
-export function TextField({ label, value, onChange, hint, error, errorTone = "alert", maxLength, multiline, required, disabled, placeholder, name, mark }: TextFieldProps) {
+export function TextField({ label, value, onChange, hint, error, errorTone = "alert", maxLength, multiline, required, disabled, placeholder, name, mark, type = "text", autoComplete, rows, readOnly = false, ref }: TextFieldProps) {
   const id = useId();
   const markId = mark ? `${id}-mark` : undefined;
   const hintId = hint ? `${id}-hint` : undefined;
@@ -157,13 +184,14 @@ export function TextField({ label, value, onChange, hint, error, errorTone = "al
   const shared = {
     "aria-describedby": describedBy(markId, hintId, errorId, countId),
     "aria-invalid": error ? true : undefined,
+    autoComplete,
     className: "bf-text-input",
     disabled,
     id,
     maxLength,
     name,
     placeholder,
-    readOnly: !onChange,
+    readOnly: readOnly || !onChange,
     required,
     value,
   };
@@ -180,8 +208,8 @@ export function TextField({ label, value, onChange, hint, error, errorTone = "al
         markId={markId}
       />
       {multiline
-        ? <textarea {...shared} onChange={(event) => onChange?.(event.target.value)} rows={3} />
-        : <input {...shared} onChange={(event) => onChange?.(event.target.value)} type="text" />}
+        ? <textarea {...shared} ref={ref as Ref<HTMLTextAreaElement>} onChange={(event) => onChange?.(event.target.value)} data-rows={rows} rows={rows ?? 3} />
+        : <input {...shared} ref={ref as Ref<HTMLInputElement>} onChange={(event) => onChange?.(event.target.value)} type={type} />}
       <div className="bf-field__meta">
         {hint && <p className="bf-field__hint" id={hintId}>{hint}</p>}
         {maxLength && <p className="bf-field__count" id={countId}>{value.length} of {maxLength}</p>}

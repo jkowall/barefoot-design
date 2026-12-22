@@ -59,6 +59,7 @@
 .bf-callout__body { display: grid; min-width: 0; gap: var(--bf-space-1); }
 .bf-callout__title { font-weight: 600; line-height: 1.4; }
 .bf-callout__text { max-width: var(--bf-measure); color: var(--bf-text-muted); line-height: 1.5; }
+.bf-callout__text:first-child { align-self: center; color: var(--bf-text); }
 .bf-callout__text p + p { margin-top: var(--bf-space-2); }
 .bf-callout__actions { display: flex; flex-wrap: wrap; gap: var(--bf-space-2); margin-top: var(--bf-space-2); }
 .bf-callout[data-tone="caution"] { border: 2px dashed var(--bf-caution); background: var(--bf-caution-bg); }

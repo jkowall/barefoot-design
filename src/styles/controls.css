@@ -119,6 +119,7 @@
   font-weight: 600;
   letter-spacing: -.01em;
 }
+.bf-number__input::placeholder { color: var(--bf-text-faint); font-weight: 400; }
 .bf-number__input:focus-visible { outline: none; }
 .bf-number__input:disabled { color: var(--bf-text-faint); cursor: not-allowed; }
 /* Unavailable: dashed, the same signal as a disabled button. */
@@ -156,7 +157,10 @@
   font-size: var(--bf-text-base);
   line-height: 1.45;
 }
+.bf-text-input[readonly] { border-color: var(--bf-line); background: var(--bf-surface-1); }
 textarea.bf-text-input { min-height: 7rem; resize: vertical; }
+/* An app that names the lines gets exactly those. */
+textarea.bf-text-input[data-rows] { min-height: var(--bf-control-h); }
 .bf-text-input::placeholder { color: var(--bf-text-faint); }
 .bf-text-input:focus-visible { border-color: var(--bf-text); outline-offset: 1px; }
 .bf-field[data-invalid] .bf-text-input { border: 2px solid var(--bf-danger); }

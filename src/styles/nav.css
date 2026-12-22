@@ -48,3 +48,7 @@
 .bf-nav--bottom[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bf-nav--bottom[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .bf-nav--inline { position: static; }
+.bf-nav--top { display: flex; gap: clamp(var(--bf-space-3), 2.2vw, var(--bf-space-8)); }
+.bf-nav--top .bf-nav__item { min-height: 60px; flex-direction: row; gap: var(--bf-space-2); padding: 0 var(--bf-space-1); font-size: clamp(15px, 1.3vw, 17px); font-weight: 600; }
+.bf-nav--top .bf-nav__item::before { right: 0; left: 0; }
+.bf-nav--top .bf-icon { width: 20px; height: 20px; }

@@ -11,19 +11,23 @@ export interface SelectOption { readonly value: string; readonly label: string; 
 export interface SelectFieldProps {
   readonly label: string; readonly value: string; readonly options: readonly SelectOption[];
   readonly onChange?: (value: string) => void; readonly hint?: ReactNode; readonly disabled?: boolean;
+  /** Keeps the label for a screen reader alone, where a heading or the row already names the list. */
+  readonly labelHidden?: boolean;
+  /** A button beside the list, for example an IconButton that adds to it. */
+  readonly action?: ReactNode;
 }
 /** The device's own list, in the shared frame. */
-export function SelectField({ label, value, options, onChange, hint, disabled }: SelectFieldProps) {
+export function SelectField({ label, value, options, onChange, hint, disabled, labelHidden = false, action }: SelectFieldProps) {
   const id = useId();
   return (
     <div className="bf-field">
-      <label className="bf-field__label" htmlFor={id}><span>{label}</span></label>
-      <div className="bf-select">
+      <label className={labelHidden ? "bf-sr-only" : "bf-field__label"} htmlFor={id}><span>{label}</span></label>
+      <div className="bf-select-row"><div className="bf-select">
         <select aria-describedby={hint ? `${id}-hint` : undefined} className="bf-text-input" disabled={disabled} id={id} onChange={(event) => onChange?.(event.target.value)} value={value}>
           {options.map((option) => <option disabled={option.disabled} key={option.value} value={option.value}>{option.label}</option>)}
         </select>
         <ChevronRightIcon className="bf-icon bf-select__chevron" />
-      </div>
+      </div>{action}</div>
       {hint && <p className="bf-field__hint" id={`${id}-hint`}>{hint}</p>}
     </div>
   );

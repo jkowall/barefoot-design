@@ -1,13 +1,16 @@
 import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
 import { IconButton } from "./Button.js";
+import { useDialogClosing } from "./dialog.js";
 import { CautionIcon, ChevronRightIcon, CloseIcon, ExternalIcon } from "./icons.js";
 
 export interface NavItem { readonly key: string; readonly label: string; readonly icon: ReactNode; readonly href: string }
-export interface NavBarProps { readonly items: readonly NavItem[]; readonly active: string; readonly inline?: boolean; /** Its name for a screen reader. */ readonly label?: string; readonly onNavigate?: (key: string) => void }
-/** Three to five places along the bottom of a phone. Each app names its own. */
-export function NavBar({ items, active, inline, label = "Primary", onNavigate }: NavBarProps) {
+export interface NavBarProps { readonly items: readonly NavItem[]; readonly active: string; readonly inline?: boolean; /** Its name for a screen reader. */ readonly label?: string; readonly onNavigate?: (key: string) => void;
+  /** "bottom" (the default) is a phone's. "top" is one row of words beside icons for a wide screen, in the app's own header: the app decides from which width. */
+  readonly placement?: "bottom" | "top" }
+/** Three to five places. Each app names its own. */
+export function NavBar({ items, active, inline, label = "Primary", onNavigate, placement = "bottom" }: NavBarProps) {
   return (
-    <nav aria-label={label} className={`bf-nav bf-nav--bottom${inline ? " bf-nav--inline" : ""}`} data-count={items.length}>
+    <nav aria-label={label} className={`bf-nav bf-nav--${placement}${inline ? " bf-nav--inline" : ""}`} data-count={items.length}>
       {items.map((item) => (
         <a aria-current={item.key === active ? "page" : undefined} className="bf-nav__item" data-active={item.key === active ? "" : undefined} href={item.href} key={item.key}
           onClick={onNavigate ? (event) => { event.preventDefault(); onNavigate(item.key); } : undefined}>
@@ -67,8 +70,8 @@ export function Menu({ label, head, items = [], children, presentation = "inline
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
   }, [open, presentation]);
+  useDialogClosing(dialogRef, open);
 
   const content = (
     <>
@@ -91,7 +94,7 @@ export function Menu({ label, head, items = [], children, presentation = "inline
     <dialog
       aria-label={label}
       className="bf-menu"
-      onCancel={(event) => { event.preventDefault(); onClose?.(); }}
+      onCancel={(event) => { if (event.target !== event.currentTarget) return; event.preventDefault(); onClose?.(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose?.(); }}
       ref={dialogRef}
     >

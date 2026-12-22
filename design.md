@@ -61,7 +61,7 @@ The title stands on the stage (`bf-stage`), and the app's main picture can stand
 
 ## Icons
 
-One set: outlines on a 24 px grid with a 1.75 px line, in the color of the text beside them (every name ending in `Icon`). Always beside a word, except close, add and settings. No emoji. Blender and Planner need a few more in the same style, for a tank, mixing and a cave.
+One set: outlines on a 24 px grid with a 1.75 px line, in the color of the text beside them (every name ending in `Icon`). Always beside a word, except close, add and settings. No emoji. An icon that only one app needs, such as mixing or a cave, stays in that app, drawn in the shared `Icon` frame.
 
 ## Still open
 

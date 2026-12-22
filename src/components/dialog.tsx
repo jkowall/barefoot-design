@@ -1,6 +1,19 @@
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Button, IconButton } from "./Button.js";
 import { CloseIcon } from "./icons.js";
+
+/**
+ * Closes a native dialog in the layout phase, ahead of any dialog that opens in the same update, and
+ * also when it is removed while open. The browser returns focus to what opened a dialog only when it
+ * is closed, never when it is just taken off the page.
+ */
+export function useDialogClosing(dialogRef: RefObject<HTMLDialogElement | null>, open: boolean): void {
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    return () => { if (dialog.open) dialog.close(); };
+  }, [dialogRef, open]);
+}
 
 /**
  * The frame every dialog shares: a native dialog element (a sheet on phones, centered on wide
@@ -25,8 +38,8 @@ export function DialogFrame({ open, onCancel, presentation, focusSelector, title
       dialog.showModal();
       dialog.querySelector<HTMLElement>(focusSelector)?.focus();
     }
-    if (!open && dialog.open) dialog.close();
   }, [open, presentation, focusSelector]);
+  useDialogClosing(dialogRef, open);
 
   if (presentation === "inline") {
     return <div className="bf-dialog bf-dialog--inline">{children}</div>;
@@ -35,7 +48,12 @@ export function DialogFrame({ open, onCancel, presentation, focusSelector, title
     <dialog
       aria-labelledby={open ? titleId : undefined}
       className="bf-dialog"
-      onCancel={(event) => { event.preventDefault(); onCancel(); }}
+      onCancel={(event) => {
+        // React passes on the cancel of a dialog inside this one, which is not this one's to answer.
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        onCancel();
+      }}
       ref={dialogRef}
     >
       {open && children}
