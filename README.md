@@ -74,7 +74,7 @@ A new accent must be at least 10 OKLab units (x100) from green, violet, red and 
 - No button is red. Planner's red delete buttons become a neutral outline with a bin.
 - Amber and yellow are not warnings here: they sit too close to gold. Blender's yellow and Planner's amber become violet.
 - Tell gases apart by name, shade and pattern. No gas has a color, because green already means confirmed.
-- A planned stop or a ceiling is never amber, a state color or the accent. Cream is too close to Planner's sand to tell them apart, so its color is still open.
+- A planned stop or a ceiling is blue (`bf-planned`), never amber, a state color or the accent. Fills and marks only, never text, and always with a label. It stands on `bf-bg`, `bf-surface-1` and `bf-surface-2`: on surface 3 and the stage it is too dim. In one chart, don't pair it with `bf-series-4` in Dark or `bf-series-1` in Sunlight, which are the closest to it.
 - Never say "safe", "good" or "pass". Say what was measured or worked out, and the limit.
 
 ## Dark and Sunlight
@@ -110,7 +110,6 @@ One set: outlines on a 24 px grid with a 1.75 px line, in the color of the text 
 
 ## Still open
 
-- The color of planned stops and ceilings in Planner, now that its accent is sand.
 - The red and violet rules for calculations are proposals.
 - Planner's depth profile stays its own chart. Which shared chart colors it takes is not settled.
 - Wide tables on a phone: the proposal is that the column holding a warning comes first, so it is never scrolled out of view.

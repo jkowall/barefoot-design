@@ -108,6 +108,17 @@ describe("accents", () => {
     }
   });
 
+  it("keeps a planned stop apart from every state and accent, and visible where it may stand", () => {
+    for (const [name, base, kind] of [["dark", dark, "dark"], ["Sunlight", light, "light"]] as const) {
+      for (const state of ["safe", "caution", "danger", "text", "text-muted"]) expect(apart(base.planned, base[state]), `${name}, ${state}`).toBeGreaterThanOrEqual(FLOOR);
+      for (const app of APPS) {
+        const theme: Theme = { ...base, ...accent(app, kind) };
+        for (const token of ["accent", "accent-text"]) expect(apart(base.planned, theme[token]), `${name}, ${app} ${token}`).toBeGreaterThanOrEqual(FLOOR);
+      }
+      for (const surface of ["bg", "surface-1", "surface-2"]) expect(contrast(base.planned, base[surface]), `${name}, on ${surface}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("gives Choptima the same gold as the default", () => {
     const named = (theme: "dark" | "light") => {
       const base = read(accents, /\n:root\[data-app="choptima"\][^{]*\{([^}]*)\}/);

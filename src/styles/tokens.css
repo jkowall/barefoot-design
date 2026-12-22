@@ -13,6 +13,7 @@
    green   the diver confirmed it; nothing turns green on its own
    neutral pending, and information
    violet  caution: usable, but look first
+   blue    a planned stop or ceiling, as a fill or mark
    Every state also carries an icon, a shape, or a label. tests/colors.test.ts holds the contrast and
    color blindness floors. */
 :root,
@@ -74,6 +75,10 @@
 
   /* Brand chrome: the ribbon red of the logo. Chrome only; never text, never a state. */
   --bf-brand-red: #9e2a1f;
+
+  /* A planned stop or ceiling: something the plan asks for, not a state. Fills and marks only, never
+     text, always labeled, on bg, surface-1 and surface-2. */
+  --bf-planned: #3c64fa;
 
   /* Chart series. Told apart by marker shape and line pattern as well as color, and chosen away
      from the red, gold, green, and violet states (design.md has the separation figures). */
@@ -137,6 +142,8 @@
 
   --bf-brand-red: #9e2a1f;
 
+  --bf-planned: #0a7dff;
+
   --bf-series-1: #1f66b8;
   --bf-series-2: #b03a7c;
   --bf-series-3: #3d372d;
@@ -191,6 +198,8 @@
     --bf-danger-bg: #f8e1dd;
 
     --bf-brand-red: #9e2a1f;
+
+    --bf-planned: #0a7dff;
 
     --bf-series-1: #1f66b8;
     --bf-series-2: #b03a7c;
