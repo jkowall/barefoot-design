@@ -1,0 +1,21 @@
+/* Small helpers the components use. */
+.bf-icon { width: 24px; height: 24px; flex: none; }
+
+.bf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.bf-eyebrow {
+  color: var(--bf-text-muted);
+  font-size: var(--bf-text-sm);
+  font-weight: 500;
+}
+.bf-eyebrow--warning { color: var(--bf-caution); }
+
+/* Measured values: tabular figures, so columns of readings align. */
+.bf-reading { font-variant-numeric: tabular-nums; font-weight: 500; }

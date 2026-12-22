@@ -1,0 +1,98 @@
+import { type ReactNode, useEffect, useRef } from "react";
+import { IconButton } from "./Button.js";
+import { CautionIcon, ChevronRightIcon, CloseIcon, ExternalIcon } from "./icons.js";
+
+export interface NavItem { readonly key: string; readonly label: string; readonly icon: ReactNode; readonly href: string }
+export interface NavBarProps { readonly items: readonly NavItem[]; readonly active: string; readonly inline?: boolean; /** Its name for a screen reader. */ readonly label?: string; readonly onNavigate?: (key: string) => void }
+/** Three to five places along the bottom of a phone. Each app names its own. */
+export function NavBar({ items, active, inline, label = "Primary", onNavigate }: NavBarProps) {
+  return (
+    <nav aria-label={label} className={`bf-nav bf-nav--bottom${inline ? " bf-nav--inline" : ""}`} data-count={items.length}>
+      {items.map((item) => (
+        <a aria-current={item.key === active ? "page" : undefined} className="bf-nav__item" data-active={item.key === active ? "" : undefined} href={item.href} key={item.key}
+          onClick={onNavigate ? (event) => { event.preventDefault(); onNavigate(item.key); } : undefined}>
+          {item.icon}<span className="bf-nav__label">{item.label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export interface MenuItem { readonly title: string; readonly icon: ReactNode; readonly value?: string; readonly attention?: boolean; readonly external?: boolean; readonly onChoose?: () => void }
+export interface MenuProps {
+  readonly label: string;
+  readonly head?: ReactNode;
+  readonly items: readonly MenuItem[];
+  readonly children?: ReactNode;
+  /** "inline" (the default) stands where it is put. "modal" opens over the page: a sheet on phones, a panel at the top right from 600 px. */
+  readonly presentation?: "inline" | "modal";
+  /** For "modal": whether it is open, and what closes it (Escape, the close button, or a press outside). */
+  readonly open?: boolean;
+  readonly onClose?: () => void;
+}
+
+/** The menu at the end of the navigation. Its header, items and footer are the app's own. */
+export function Menu({ label, head, items, children, presentation = "inline", open = false, onClose }: MenuProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open, presentation]);
+
+  const content = (
+    <>
+      {(head || presentation === "modal") && (
+        <header className="bf-menu__top">
+          <div className="bf-menu__head">{head}</div>
+          {presentation === "modal" && <IconButton icon={<CloseIcon />} label="Close" onClick={onClose} variant="quiet" />}
+        </header>
+      )}
+      <ul className="bf-menu__list">
+        {items.map((item) => (
+          <li key={item.title}>
+            <button className="bf-menu__item" onClick={item.onChoose} type="button">
+              {item.icon}
+              <span className="bf-menu__words">
+                <span className="bf-menu__title">{item.title}</span>
+                {item.value !== undefined && <span className="bf-menu__value" data-attention={item.attention ? "" : undefined}>{item.attention && <CautionIcon />}{item.value}</span>}
+              </span>
+              {item.external ? <ExternalIcon className="bf-icon bf-menu__chevron" /> : <ChevronRightIcon className="bf-icon bf-menu__chevron" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {children && <div className="bf-menu__foot">{children}</div>}
+    </>
+  );
+  if (presentation === "inline") return <section aria-label={label} className="bf-menu bf-menu--inline">{content}</section>;
+  return (
+    <dialog
+      aria-label={label}
+      className="bf-menu"
+      onCancel={(event) => { event.preventDefault(); onClose?.(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose?.(); }}
+      ref={dialogRef}
+    >
+      {open && content}
+    </dialog>
+  );
+}
+
+export interface FamilyApp { readonly name: string; readonly short: string; readonly does: string; readonly badge: string; readonly href?: string }
+export interface AppSwitcherProps { readonly apps: readonly FamilyApp[] }
+/** The three apps by their badges. Leave href out for the app that is open. */
+export function AppSwitcher({ apps }: AppSwitcherProps) {
+  return (
+    <ul className="bf-apps">
+      {apps.map((app) => (
+        <li key={app.name}>
+          {app.href === undefined
+            ? <span aria-current="true" className="bf-apps__app"><img alt="" height="64" src={app.badge} width="64" /><span>{app.short}</span><span className="bf-apps__note">This app</span></span>
+            : <a aria-label={`${app.name} (opens in a new tab)`} className="bf-apps__app" href={app.href} rel="noopener noreferrer" target="_blank"><img alt="" height="64" src={app.badge} width="64" /><span>{app.short}</span><span className="bf-apps__note">{app.does}</span></a>}
+        </li>
+      ))}
+    </ul>
+  );
+}

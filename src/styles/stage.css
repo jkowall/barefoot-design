@@ -1,0 +1,15 @@
+/* The ground behind a screen's title and its main picture. */
+.bf-stage {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  gap: var(--bf-space-2);
+  padding: calc(14px + env(safe-area-inset-top)) max(var(--bf-space-4), env(safe-area-inset-right)) var(--bf-space-4) max(var(--bf-content-pad), env(safe-area-inset-left));
+  color: var(--bf-text);
+  background: var(--bf-stage);
+}
+/* The light behind the equipment stands where the picture stands. */
+.bf-stage[data-has] { background: radial-gradient(ellipse 62% 58% at 50% 54%, var(--bf-stage-light), var(--bf-stage)) var(--bf-stage); }
+.bf-stage__bar { position: relative; z-index: 1; display: flex; min-height: var(--bf-target-min); flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bf-space-2) var(--bf-space-3); }
+.bf-stage__title { font-size: var(--bf-text-2xl); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }

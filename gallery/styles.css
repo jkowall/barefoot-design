@@ -1,0 +1,21 @@
+@import "../src/styles/fonts.css";
+@import "../src/styles/tokens.css";
+@import "../src/styles/accents.css";
+@import "../src/styles/base.css";
+@import "../src/styles/utilities.css";
+@import "../src/styles/controls.css";
+@import "../src/styles/inputs.css";
+@import "../src/styles/feedback.css";
+@import "../src/styles/stage.css";
+@import "../src/styles/nav.css";
+@import "../src/styles/menu.css";
+@import "../src/styles/motion.css";
+
+/* The gallery's own layout. Not part of the package. */
+.g-page { display: grid; gap: var(--bf-space-10); max-width: 72rem; margin: 0 auto; padding: var(--bf-space-6) var(--bf-space-5) var(--bf-space-16); }
+.g-top { display: grid; gap: var(--bf-space-4); }
+.g-section { display: grid; gap: var(--bf-space-4); }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--bf-space-6); align-items: start; }
+.g-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bf-space-3); }
+.g-app { --bf-content-pad: 20px; display: flex; min-width: 0; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--bf-line-strong); border-radius: 14px; }
+.g-app__panel { display: grid; flex: 1; align-content: start; gap: var(--bf-space-4); padding: var(--bf-space-5); }
