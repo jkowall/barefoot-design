@@ -1,6 +1,6 @@
 {
   "name": "barefoot-design",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shared colors, type and React components for the Barefoot dive apps",
   "license": "Apache-2.0",
   "publishConfig": {

@@ -1,10 +1,33 @@
-import { Children, type ReactNode, type Ref, useId } from "react";
+import { Children, type ReactNode, type Ref, useId, useLayoutEffect, useRef } from "react";
 import { CheckIcon, ChevronRightIcon, PartlyIcon } from "./icons.js";
 
 export interface NumberRowProps { readonly label: string; readonly children: ReactNode }
-/** Two or three NumberFields across a phone, each with its unit at the top of its box. */
+/**
+ * Two or three NumberFields across a phone, each with its unit at the top of its box. A long number
+ * gets smaller digits. When even those don't fit, the fields stand one below the other, because a
+ * number with its end cut off reads as another number.
+ */
 export function NumberRow({ label, children }: NumberRowProps) {
-  return <div aria-label={label} className="bf-number-row" data-count={Children.count(children)} role="group">{children}</div>;
+  const rowRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const fit = () => {
+      row.removeAttribute("data-stacked");
+      const cut = Array.from(row.querySelectorAll<HTMLInputElement>(".bf-number__input")).some((input) => input.scrollWidth > input.clientWidth);
+      if (cut) row.setAttribute("data-stacked", "");
+    };
+    fit();
+    let width = row.clientWidth;
+    const watcher = new ResizeObserver(() => {
+      if (row.clientWidth === width) return;
+      width = row.clientWidth;
+      fit();
+    });
+    watcher.observe(row);
+    return () => watcher.disconnect();
+  });
+  return <div aria-label={label} className="bf-number-row" data-count={Children.count(children)} ref={rowRef} role="group">{children}</div>;
 }
 
 export interface SelectOption { readonly value: string; readonly label: string; readonly disabled?: boolean }

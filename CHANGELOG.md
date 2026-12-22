@@ -4,6 +4,14 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
+### Fixed
+
+- A long number in a `NumberRow` is never cut off. Its digits get smaller, and when that isn't enough, the fields of the row stand one below the other.
+- A dialog or menu that fills a phone stays clear of the clock and the camera.
+- A dialog longer than the screen opens at its start. Focus goes to its title when the button it would go to is out of view.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
@@ -47,6 +55,7 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 - React components for buttons, fields, warnings, dialogs, navigation, the menu and the app switcher.
 - A gallery that shows every component in every theme and accent.
 
-[Unreleased]: https://github.com/jkowall/barefoot-design/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/jkowall/barefoot-design/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/jkowall/barefoot-design/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jkowall/barefoot-design/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jkowall/barefoot-design/releases/tag/v0.1.0

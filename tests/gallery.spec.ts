@@ -202,3 +202,52 @@ test("speaks the fuller names, the partly picked box, and a place's count", asyn
   await expect(places.getByRole("button", { name: /^Tanks\s*, 3 saved$/ })).toBeVisible();
   await expect(places.getByRole("button", { name: "Plan", exact: true })).toHaveAttribute("aria-current", "page");
 });
+
+test("opens a notice longer than the screen at its start, clear of the clock", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const device = await page.context().newCDPSession(page);
+  await device.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 59, bottom: 34 } });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Read the notice" }).click();
+  const notice = page.getByRole("dialog", { name: "Before you plan a dive" });
+  const title = notice.getByRole("heading", { name: "Before you plan a dive" });
+  await expect(title).toBeInViewport({ ratio: 1 });
+  await expect(title).toBeFocused();
+  expect((await notice.boundingBox())?.y).toBeGreaterThanOrEqual(59);
+  // The way on is still one Tab away, and the browser brings it into view.
+  await page.keyboard.press("Tab");
+  await expect(notice.getByRole("button", { name: "I understand" })).toBeFocused();
+  await expect(notice.getByRole("button", { name: "I understand" })).toBeInViewport({ ratio: 1 });
+});
+
+test("keeps the menu clear of the clock on a short phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 330 });
+  const device = await page.context().newCDPSession(page);
+  await device.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 59, bottom: 34 } });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open the menu", exact: true }).click();
+  expect((await page.getByRole("dialog", { name: "Menu", exact: true }).boundingBox())?.y).toBeGreaterThanOrEqual(59);
+});
+
+test("shows every digit of a long number in a row", async ({ page }) => {
+  for (const width of [320, 390, 1200]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const row = page.getByRole("group", { name: "Target" });
+    const field = row.getByLabel("Pressure");
+    const hidden = () => row.locator("input").evaluateAll((all) => all.map((input) => input.scrollWidth - input.clientWidth).filter((over) => over > 0));
+    const size = async () => { const box = await row.boundingBox(); return [box?.width, box?.height]; };
+    const short = await size();
+    for (const value of ["3000.25", "2265.34772736", "3000"]) {
+      await field.fill(value);
+      await expect(field).toBeFocused();
+      expect(await hidden()).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    }
+    expect(await size()).toEqual(short);
+    // Turning the phone changes the room there is.
+    await field.fill("2265.34772736");
+    await page.setViewportSize({ width: 320, height: 900 });
+    await expect.poll(hidden).toEqual([]);
+  }
+});

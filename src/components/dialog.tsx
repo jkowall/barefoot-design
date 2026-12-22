@@ -18,7 +18,8 @@ export function useDialogClosing(dialogRef: RefObject<HTMLDialogElement | null>,
 /**
  * The frame every dialog shares: a native dialog element (a sheet on phones, centered on wide
  * screens), so focus is held inside and Escape cancels; or an inline panel for the gallery.
- * `focusSelector` names the element that takes focus when it opens. `titleId` names the dialog
+ * `focusSelector` names the element that takes focus when it opens. If that would be out of view, the
+ * title takes focus instead, so that a long notice opens at its start. `titleId` names the dialog
  * after its title, so a screen reader announces the dialog by name when it opens. With `mustAnswer`,
  * only the dialog's own buttons close it, for example a safety notice: leave `onCancel` out.
  */
@@ -37,8 +38,18 @@ export function DialogFrame({ open, onCancel, presentation, focusSelector, title
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
-    dialog.querySelector<HTMLElement>(focusSelector)?.focus();
-  }, [focusSelector]);
+    // The browser has moved focus, and may have scrolled to it.
+    dialog.scrollTop = 0;
+    const wanted = dialog.querySelector<HTMLElement>(focusSelector);
+    if (!wanted) return;
+    const title = dialog.querySelector<HTMLElement>(`#${CSS.escape(titleId)}`);
+    if (title && wanted.getBoundingClientRect().bottom > dialog.getBoundingClientRect().bottom) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    } else {
+      wanted.focus({ preventScroll: true });
+    }
+  }, [focusSelector, titleId]);
 
   useEffect(() => {
     if (open && presentation === "modal") show();

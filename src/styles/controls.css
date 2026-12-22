@@ -278,7 +278,8 @@ textarea.bf-text-input[data-rows] { min-height: var(--bf-control-h); }
 .bf-dialog {
   width: 100%;
   max-width: 100%;
-  max-height: calc(100svh - var(--bf-space-8));
+  /* The page behind shows above it, and below a phone's clock and camera. */
+  max-height: calc(100svh - var(--bf-space-8) - env(safe-area-inset-top));
   margin: auto 0 0;
   padding: 0 0 env(safe-area-inset-bottom);
   overflow-y: auto;
@@ -289,15 +290,18 @@ textarea.bf-text-input[data-rows] { min-height: var(--bf-control-h); }
   background: var(--bf-surface-1);
 }
 .bf-dialog--inline { position: static; display: block; max-width: 34rem; max-height: none; margin: 0; padding: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
+/* It takes focus in place of a button that is out of view, and nothing can be done with it. */
+.bf-dialog__title:focus { outline: none; }
 .bf-dialog__panel { display: grid; gap: var(--bf-space-5); padding: var(--bf-space-5) var(--bf-space-5) var(--bf-space-6); }
 .bf-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bf-space-3); margin-right: calc(-1 * var(--bf-space-2)); }
 .bf-dialog__title { padding-top: var(--bf-space-2); font-size: var(--bf-text-lg); line-height: 1.25; }
 .bf-dialog__description { max-width: var(--bf-measure); color: var(--bf-text-muted); line-height: 1.5; }
+.bf-dialog__description p + p { margin-top: var(--bf-space-3); }
 .bf-dialog__actions { display: flex; flex-direction: column-reverse; gap: var(--bf-space-3); }
 .bf-dialog__actions .bf-button { width: 100%; }
 
 @media (min-width: 600px) {
-  .bf-dialog { width: min(100% - var(--bf-space-8), 34rem); margin: auto; padding: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
+  .bf-dialog { width: min(100% - var(--bf-space-8), 34rem); max-height: calc(100svh - var(--bf-space-8) - 2 * max(env(safe-area-inset-top), env(safe-area-inset-bottom))); margin: auto; padding: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
   .bf-dialog__actions { flex-direction: row; justify-content: flex-end; }
   .bf-dialog__actions .bf-button { width: auto; }
 }

@@ -1,4 +1,4 @@
-import { type ChangeEvent, type FocusEventHandler, type HTMLInputTypeAttribute, type KeyboardEventHandler, type ReactNode, type Ref, useId } from "react";
+import { type ChangeEvent, type CSSProperties, type FocusEventHandler, type HTMLInputTypeAttribute, type KeyboardEventHandler, type ReactNode, type Ref, useId } from "react";
 import { CheckIcon, TagIcon } from "./icons.js";
 
 /**
@@ -129,6 +129,7 @@ export function NumberField({ label, value, onChange, unit, unitName, hint, hint
             ref={ref}
             required={required}
             spellCheck={false}
+            style={{ "--bf-characters": Math.max((value || placeholder || "").length, 1) } as CSSProperties}
             type="text"
             value={value}
           />
