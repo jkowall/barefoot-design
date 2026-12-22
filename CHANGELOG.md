@@ -9,10 +9,24 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 - `AvatarButton`, a round button with a person's initials that opens their menu, with `Avatar` for the disc alone and `initialsOf` for the letters.
 - `href` on a `Menu` item, which makes its row a real link. With `external` it opens in a new tab.
 - `--bf-page-max`, which an app with a centered page sets to its width, so that the modal `Menu` opens at the page's edge. `--bf-menu-top` sets how far down it opens.
+- `signed` on `NumberField`, for a value that can be below zero. It opens the full keyboard, because an iPhone's decimal keypad has no minus.
+- `placeholder`, `onBlur`, `onFocus`, `onKeyDown` and `ref` on `NumberField`, whose `unit` can now be left out.
+- `type`, `autoComplete`, `rows`, `readOnly` and `ref` on `TextField`.
+- `labelHidden` and `action`, a button beside the list, on `SelectField`.
+- A `Callout` without a title, for a single sentence.
+- `placement="top"` on `NavBar`, the row for a wide screen. The app decides from which width it shows.
+- `ChevronDownIcon`, `ChevronUpIcon`, `TankIcon`, and `Icon`, the frame in which an app draws its own icons.
+
+### Changed
+
+- The boxes of a `NumberRow` have the same height, and a unit too long to stand beside its label goes under it.
+- A `TextField` without `onChange` looks different from one that can be typed in.
 
 ### Fixed
 
 - A `Menu` without items leaves no gap and no second line. `items` can now be left out.
+- Escape in a dialog opened from another dialog closes only the one on top.
+- Closing a dialog returns focus to what opened it, also when the app removes it from the page instead of setting `open` to false, and when a menu opened it.
 
 ## [0.1.0] - 2026-12-22
 

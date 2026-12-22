@@ -99,3 +99,58 @@ test("keeps what was typed exactly as typed", async ({ page }) => {
   await field.fill("018.50");
   await expect(field).toHaveValue("018.50");
 });
+
+test("closes only the dialog on top with Escape", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit a tank" }).click();
+  const tank = page.getByRole("dialog", { name: "Edit a tank" });
+  const discard = page.getByRole("dialog", { name: "Discard the changes?" });
+  await page.keyboard.press("Escape");
+  await expect(discard).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(discard).toBeHidden();
+  await expect(tank).toBeVisible();
+});
+
+test("offers a keyboard with a minus only where a value can be below zero", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByLabel("Water temperature")).toHaveAttribute("inputmode", "text");
+  await expect(page.getByLabel("Cell 3 in air")).toHaveAttribute("inputmode", "decimal");
+  await page.getByLabel("Water temperature").fill("-1.50");
+  await expect(page.getByLabel("Water temperature")).toHaveValue("-1.50");
+});
+
+test("keeps a long unit off the label, and lines up the boxes of a row", async ({ page }) => {
+  for (const width of [340, 390, 1200]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const boxes = await page.getByRole("group", { name: "Drain and fill" }).locator(".bf-number").evaluateAll((all) => all.map((box) => {
+      const text = document.createRange();
+      text.selectNodeContents(box.querySelector(".bf-field__label > span")!);
+      const label = text.getBoundingClientRect();
+      const unit = box.querySelector(".bf-number__unit")!.getBoundingClientRect();
+      const input = box.querySelector("input")!.getBoundingClientRect();
+      const frame = box.getBoundingClientRect();
+      return { height: Math.round(frame.height), input: Math.round(input.top), covered: label.right > unit.left && unit.right > label.left && label.bottom > unit.top && unit.bottom > label.top, inside: unit.left >= frame.left && unit.right <= frame.right };
+    }));
+    expect(boxes).toHaveLength(3);
+    expect(boxes.map((box) => [box.covered, box.inside])).toEqual([[false, true], [false, true], [false, true]]);
+    expect(new Set(boxes.map((box) => box.height)).size).toBe(1);
+    expect(new Set(boxes.map((box) => box.input)).size).toBe(1);
+  }
+});
+
+test("returns focus to the menu button after a dialog the menu opened", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Open Sam Rivera's menu" });
+  for (const close of ["Escape", "Enter"]) {
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await page.getByRole("dialog", { name: "Menu", exact: true }).getByRole("button", { name: /Units/ }).click();
+    const units = page.getByRole("dialog", { name: "Units" });
+    await expect(units.getByRole("button", { name: "Close the units" })).toBeFocused();
+    await page.keyboard.press(close);
+    await expect(units).toHaveCount(0);
+    await expect(button).toBeFocused();
+  }
+});

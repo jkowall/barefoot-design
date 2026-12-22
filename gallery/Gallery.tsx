@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import {
-  AppSwitcher, Avatar, AvatarButton, Button, Callout, ChartIcon, Checkbox, ConfirmDialog, DeleteIcon, DiveIcon, EmptyState, GaugeIcon, HistoryIcon, IconButton, InlineFlag, ListIcon, Menu, NavBar, NoteIcon,
-  NumberField, NumberRow, PlusIcon, RunIcon, ScrubberIcon, SegmentedChoice, SelectField, SettingsIcon, Slider, StatusBadge, type StatusTone, TableIcon, TextField, TodayIcon, Toggle,
+  AppSwitcher, Avatar, AvatarButton, Button, Callout, ChartIcon, Checkbox, ChevronDownIcon, ChevronUpIcon, ConfirmDialog, DeleteIcon, DialogFrame, DiveIcon, EmptyState, GaugeIcon, HistoryIcon, IconButton, InlineFlag, ListIcon, Menu, NavBar, NoteIcon,
+  NumberField, NumberRow, PlusIcon, RunIcon, ScrubberIcon, SegmentedChoice, SelectField, SettingsIcon, Slider, StatusBadge, type StatusTone, TableIcon, TankIcon, TextField, TodayIcon, Toggle,
 } from "../src/index.js";
 
 type Theme = "dark" | "light-hc";
@@ -45,6 +45,11 @@ export function Gallery() {
   const [dialog, setDialog] = useState(false);
   const [menu, setMenu] = useState(false);
   const [apps, setApps] = useState(false);
+  const [tank, setTank] = useState(false);
+  const [units, setUnits] = useState(false);
+  const [discard, setDiscard] = useState(false);
+  const [temperature, setTemperature] = useState("-4");
+  const [email, setEmail] = useState("");
   const [oxygen, setOxygen] = useState("18");
   const [gas, setGas] = useState("air");
   const [mixed, setMixed] = useState(true);
@@ -58,7 +63,7 @@ export function Gallery() {
   }, [theme, app]);
 
   const menuItems = [
-    { title: "Units", value: "Metric", icon: <GaugeIcon /> },
+    { title: "Units", value: "Metric", icon: <GaugeIcon />, onChoose: () => { setMenu(false); setUnits(true); } },
     { title: "Sync", value: "Needs you", attention: true, icon: <HistoryIcon /> },
     { title: "Settings", href: "#settings", icon: <SettingsIcon /> },
     { title: "Guide", href: "https://example.com/guide", external: true, icon: <NoteIcon /> },
@@ -107,11 +112,22 @@ export function Gallery() {
           <Callout title="Analyze after the gas has mixed" tone="info">The analyzer&rsquo;s reading is the one that counts.</Callout>
           <Callout title="Drain the tank first" tone="caution">It holds more helium than the new mix needs.</Callout>
           <Callout title="This blend can&rsquo;t be made" tone="alert">Oxygen pressure is 1.72 at 60 m, above your limit of 1.6.</Callout>
+          <Callout tone="caution">Real gas behavior isn&rsquo;t available for this mix, so ideal gas was used.</Callout>
         </div>
       </Section>
 
       <Section title="Fields">
         <div className="g-grid">
+          <NumberRow label="Drain and fill">
+            <NumberField label="Air" onChange={() => undefined} unit="free gas L" value="412" />
+            <NumberField label="Helium to add" onChange={() => undefined} unit="free gas L" value="1036" />
+            <NumberField hint="At the tank." label="Fill" onChange={() => undefined} placeholder="200" unit="bar" value="" />
+          </NumberRow>
+          <NumberField hint="Below zero is fine." label="Water temperature" onChange={setTemperature} signed unit="°C" unitName="degrees Celsius" value={temperature} />
+          <NumberField label="Dives today" onChange={() => undefined} value="2" />
+          <TextField autoComplete="email" label="Email" onChange={setEmail} placeholder="name@example.com" type="email" value={email} />
+          <TextField label="Saved note" multiline onChange={() => undefined} readOnly rows={2} value="Analyzed twice, an hour apart." />
+          <SelectField action={<IconButton icon={<PlusIcon />} label="Add a tank" />} label="Tank" labelHidden onChange={() => undefined} options={[{ value: "d12", label: "Double 12" }]} value="d12" />
           <NumberField flag={<InlineFlag tone="alert">Outside 8.0 to 13.0 mV.</InlineFlag>} label="Cell 3 in air" onChange={() => undefined} unit="mV" value="6.1" />
           <TextField hint="Shown on the printed plan." label="Plan name" maxLength={60} onChange={setNote} value={note} />
           <SelectField label="Top-off gas" onChange={setGas} options={[{ value: "air", label: "Air" }, { value: "ean32", label: "EAN32" }]} value={gas} />
@@ -122,8 +138,13 @@ export function Gallery() {
         </div>
       </Section>
 
+      <Section title="Navigation on a wide screen, and shared icons">
+        <NavBar active="Blend" items={[["Blend", <TankIcon key="i" />], ["Top-off", <GaugeIcon key="i" />], ["Utilities", <SettingsIcon key="i" />]].map(([label, icon]) => ({ key: label as string, label: label as string, icon, href: `#${label as string}` }))} label="Wide places" onNavigate={() => undefined} placement="top" />
+        <div className="g-row"><Button icon={<ChevronDownIcon />} variant="quiet">Show the steps</Button><Button icon={<ChevronUpIcon />} variant="quiet">Hide the steps</Button></div>
+      </Section>
+
       <Section title="Menu, dialog and empty state">
-        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setApps(true)}>Open the apps</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button></div>
+        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setApps(true)}>Open the apps</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button><Button onClick={() => setTank(true)}>Edit a tank</Button></div>
         <div className="g-grid">
           <Menu head={<strong>Barefoot</strong>} items={menuItems} label="Sample menu">
             <AppSwitcher apps={FAMILY} />
@@ -132,9 +153,24 @@ export function Gallery() {
         </div>
       </Section>
 
+      {units && (
+        <DialogFrame focusSelector="[data-dialog-first]" onCancel={() => setUnits(false)} open presentation="modal" titleId="units">
+          <div className="bf-dialog__panel">
+            <header className="bf-dialog__header"><h2 className="bf-dialog__title" id="units">Units</h2></header>
+            <footer className="bf-dialog__actions"><Button data-dialog-first="" onClick={() => setUnits(false)}>Close the units</Button></footer>
+          </div>
+        </DialogFrame>
+      )}
       <Menu head={<strong>Barefoot</strong>} items={menuItems} label="Menu" onClose={() => setMenu(false)} open={menu} presentation="modal" />
       <Menu head={<strong>Barefoot apps</strong>} label="Barefoot apps" onClose={() => setApps(false)} open={apps} presentation="modal"><AppSwitcher apps={FAMILY} /></Menu>
       <ConfirmDialog body="The tank was analyzed again. The plan is worked out again with the new mix." confirmLabel="Update the plan" onCancel={() => setDialog(false)} onConfirm={() => setDialog(false)} open={dialog} title="Update the tank in this plan?" />
+      <DialogFrame focusSelector="[data-dialog-first]" onCancel={() => setDiscard(true)} open={tank} presentation="modal" titleId="edit-tank">
+        <div className="bf-dialog__panel">
+          <header className="bf-dialog__header"><h2 className="bf-dialog__title" id="edit-tank">Edit a tank</h2></header>
+          <footer className="bf-dialog__actions"><Button data-dialog-first="" onClick={() => setDiscard(true)}>Discard the changes</Button><Button onClick={() => setTank(false)} variant="primary">Save the tank</Button></footer>
+        </div>
+        <ConfirmDialog body="The tank stays as it was saved." cancelLabel="Keep editing" confirmLabel="Discard the changes" confirmTone="irreversible" onCancel={() => setDiscard(false)} onConfirm={() => { setDiscard(false); setTank(false); }} open={discard} title="Discard the changes?" />
+      </DialogFrame>
     </main>
   );
 }
