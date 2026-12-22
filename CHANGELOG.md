@@ -4,6 +4,10 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+### Fixed
+
+- On an iPhone, a dialog stays above the keyboard and below the clock while someone types in it. It scrolls inside when it is taller than the room that is left. An app that did this itself can drop its own code.
+
 ## [0.2.1] - 2026-12-22
 
 ### Fixed

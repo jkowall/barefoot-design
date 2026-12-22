@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const APPS = { choptima: "rgb(233, 185, 73)", blender: "rgb(143, 220, 242)", planner: "rgb(253, 224, 176)" } as const;
 /** The accent as text on the stage in Sunlight. */
@@ -219,6 +219,43 @@ test("opens a notice longer than the screen at its start, clear of the clock", a
   await expect(notice.getByRole("button", { name: "I understand" })).toBeFocused();
   await expect(notice.getByRole("button", { name: "I understand" })).toBeInViewport({ ratio: 1 });
 });
+
+// Chrome has no iPhone keyboard, so this shrinks the visible part of the page the way Safari does.
+async function keyboard(page: Page, height: number): Promise<void> {
+  await page.evaluate((covered) => {
+    Object.defineProperty(window.visualViewport, "height", { configurable: true, get: () => window.innerHeight - covered });
+    window.visualViewport?.dispatchEvent(new Event("resize"));
+  }, height);
+}
+
+for (const [width, height, covered, insets] of [[393, 852, 336, { top: 59, bottom: 34 }], [375, 667, 260, { top: 20, bottom: 0 }], [820, 1180, 400, { top: 24, bottom: 20 }]] as const) {
+  test(`keeps a dialog between the clock and the keyboard at ${String(width)} by ${String(height)}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const device = await page.context().newCDPSession(page);
+    await device.send("Emulation.setSafeAreaInsetsOverride", { insets });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Edit a tank" }).click();
+    const tank = page.getByRole("dialog", { name: "Edit a tank" });
+    const before = await tank.boundingBox();
+    const pageTop = await page.evaluate(() => window.scrollY);
+    const field = tank.getByRole("textbox").last();
+    await field.focus();
+    // Safari slides the page up under the dialog before it says that the visible part is smaller.
+    await page.evaluate(() => { window.scrollBy(0, -150); });
+    await keyboard(page, covered);
+    const box = await tank.boundingBox();
+    expect(box?.y).toBeGreaterThanOrEqual(insets.top);
+    expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(height - covered + 0.5);
+    expect(await page.evaluate(() => window.scrollY)).toBe(pageTop);
+    await expect(field).toBeFocused();
+    const typed = await field.boundingBox();
+    expect(typed?.y).toBeGreaterThanOrEqual(box?.y ?? 0);
+    expect((typed?.y ?? 0) + (typed?.height ?? 0)).toBeLessThanOrEqual(height - covered);
+    // Everything goes back once the keyboard closes.
+    await keyboard(page, 0);
+    expect(await tank.boundingBox()).toEqual(before);
+  });
+}
 
 test("keeps the menu clear of the clock on a short phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 330 });

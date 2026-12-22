@@ -278,11 +278,13 @@ textarea.bf-text-input[data-rows] { min-height: var(--bf-control-h); }
 .bf-dialog {
   width: 100%;
   max-width: 100%;
-  /* The page behind shows above it, and below a phone's clock and camera. */
-  max-height: calc(100svh - var(--bf-space-8) - env(safe-area-inset-top));
+  /* The page behind shows above it, and below a phone's clock and camera. --bf-keyboard is the height an iPhone's keyboard covers. */
+  max-height: calc(100svh - var(--bf-space-8) - env(safe-area-inset-top) - var(--bf-keyboard, 0px));
+  bottom: var(--bf-keyboard, 0px);
   margin: auto 0 0;
-  padding: 0 0 env(safe-area-inset-bottom);
+  padding: 0 0 max(0px, env(safe-area-inset-bottom) - var(--bf-keyboard, 0px));
   overflow-y: auto;
+  scroll-padding-block: var(--bf-space-4);
   border: 1px solid var(--bf-line-strong);
   border-bottom: 0;
   border-radius: 14px 14px 0 0;
@@ -301,7 +303,7 @@ textarea.bf-text-input[data-rows] { min-height: var(--bf-control-h); }
 .bf-dialog__actions .bf-button { width: 100%; }
 
 @media (min-width: 600px) {
-  .bf-dialog { width: min(100% - var(--bf-space-8), 34rem); max-height: calc(100svh - var(--bf-space-8) - 2 * max(env(safe-area-inset-top), env(safe-area-inset-bottom))); margin: auto; padding: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
+  .bf-dialog { width: min(100% - var(--bf-space-8), 34rem); max-height: calc(100svh - var(--bf-space-8) - 2 * max(env(safe-area-inset-top), env(safe-area-inset-bottom)) - var(--bf-keyboard, 0px)); margin: auto; padding: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
   .bf-dialog__actions { flex-direction: row; justify-content: flex-end; }
   .bf-dialog__actions .bf-button { width: auto; }
 }
