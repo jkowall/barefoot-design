@@ -1,0 +1,63 @@
+/* Each app's own color. Set data-app on the root element: "blender" or "planner". Gold is the default
+   (tokens.css), so Choptima needs none; "choptima" is for a part of another app's page. Only the accent changes, never a state color.
+
+   tests/colors.test.ts holds every accent to the same floors: readable, and apart from green, violet,
+   red and the other two apps in simulations of three kinds of color blindness.
+
+   The selectors name the root and any element, so one page can show several apps (the gallery does).
+   They repeat the theme's own weight, so they win over tokens.css wherever they stand. */
+
+/* Choptima: gold, the same values as tokens.css. */
+:root[data-app="choptima"], :root [data-app="choptima"] {
+  --bf-accent: #e9b949;
+  --bf-accent-hover: #f1c866;
+  --bf-accent-ink: #171204;
+  --bf-accent-text: #e9b949;
+  --bf-accent-edge: #e9b949;
+  --bf-accent-bg: #2b2412;
+}
+:root[data-theme="light-hc"][data-app="choptima"], :root[data-theme="light-hc"] [data-app="choptima"] {
+  --bf-accent-text: #6e4c00;
+  --bf-accent-edge: #6e4c00;
+  --bf-accent-bg: #f8ecd0;
+  --bf-accent-on-stage: #5e4100;
+}
+
+/* Blender: pale water blue, from the water in its badge. */
+:root[data-app="blender"], :root [data-app="blender"] {
+  --bf-accent: #8fdcf2;
+  --bf-accent-hover: #b1e8f7;
+  --bf-accent-ink: #06222e;
+  --bf-accent-text: #8fdcf2;
+  --bf-accent-edge: #8fdcf2;
+  --bf-accent-bg: #12303a;
+}
+:root[data-theme="light-hc"][data-app="blender"], :root[data-theme="light-hc"] [data-app="blender"] {
+  --bf-accent-text: #123a5c;
+  --bf-accent-edge: #123a5c;
+  --bf-accent-bg: #d9edf4;
+  --bf-accent-on-stage: #123a5c;
+}
+
+/* Planner: sand, from the rope and cave stone in its badge. */
+:root[data-app="planner"], :root [data-app="planner"] {
+  --bf-accent: #fde0b0;
+  --bf-accent-hover: #ffebca;
+  --bf-accent-ink: #2a1c08;
+  --bf-accent-text: #fde0b0;
+  --bf-accent-edge: #fde0b0;
+  --bf-accent-bg: #3a3122;
+}
+:root[data-theme="light-hc"][data-app="planner"], :root[data-theme="light-hc"] [data-app="planner"] {
+  --bf-accent-text: #431d01;
+  --bf-accent-edge: #431d01;
+  --bf-accent-bg: #f8ecd8;
+  --bf-accent-on-stage: #431d01;
+}
+
+/* Paper is light whatever the screen's theme. */
+@media print {
+  :root[data-app="choptima"], :root [data-app="choptima"] { --bf-accent-text: #6e4c00; --bf-accent-edge: #6e4c00; --bf-accent-bg: #f8ecd0; }
+  :root[data-app="blender"], :root [data-app="blender"] { --bf-accent-text: #123a5c; --bf-accent-edge: #123a5c; --bf-accent-bg: #d9edf4; }
+  :root[data-app="planner"], :root [data-app="planner"] { --bf-accent-text: #431d01; --bf-accent-edge: #431d01; --bf-accent-bg: #f8ecd8; }
+}

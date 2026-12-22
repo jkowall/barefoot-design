@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to the shared Barefoot design package are recorded here, written for the apps that install it. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). Until 1.0, a minor version can need a change in an app, and its entry says so.
+
+## [Unreleased]
+
+### Added
+
+- Colors for the Dark and Sunlight themes, with type, spacing and sizes, taken from Barefoot Choptima.
+- An accent for each app: gold for Choptima, pale water blue for Blender, sand for Planner.
+- A blue for planned stops and ceilings, for fills and marks only.
+- React components for buttons, fields, warnings, dialogs, navigation, the menu and the app switcher.
+- A gallery that shows every component in every theme and accent.
