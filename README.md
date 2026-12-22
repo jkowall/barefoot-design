@@ -5,9 +5,13 @@ The shared colors, type and React components of the three Barefoot apps for tech
 - **Shared, and kept here:** colors, type, spacing, buttons, fields, menus and warnings. Red means the same thing in all three.
 - **Each app's own, and kept there:** its badge, its places in the navigation, and its main screen. Its accent color is defined here, so that it is tested against the warnings.
 
-Version 0.1.0 is a first version. No app uses it yet, and it is not published: `"private": true` in `package.json` stops `npm publish` until that is decided.
+Version 0.1.0 is the first version, on npm as [barefoot-design](https://www.npmjs.com/package/barefoot-design). No app uses it yet.
 
 ## Using it
+
+```bash
+npm install --save-exact barefoot-design
+```
 
 The package needs React 19 and a bundler that reads CSS imports from npm packages, such as Vite.
 

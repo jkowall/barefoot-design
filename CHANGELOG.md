@@ -4,6 +4,8 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
 ### Added
 
 - Colors for the Dark and Sunlight themes, with type, spacing and sizes, taken from Barefoot Choptima.
@@ -11,3 +13,6 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 - A blue for planned stops, for fills and marks only.
 - React components for buttons, fields, warnings, dialogs, navigation, the menu and the app switcher.
 - A gallery that shows every component in every theme and accent.
+
+[Unreleased]: https://github.com/jkowall/barefoot-design/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/jkowall/barefoot-design/releases/tag/v0.1.0
