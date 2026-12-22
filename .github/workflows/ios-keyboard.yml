@@ -3,7 +3,7 @@ on:
   push:
     branches: [claude/ios-keyboard-check]
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: ios-keyboard, cancel-in-progress: true }
 jobs:
   simulator:
@@ -42,9 +42,17 @@ jobs:
             xcrun simctl shutdown "$id"
           }
           set +e
-          check iPhone-17-Pro -only-testing:KeyboardUITests/KeyboardTests/testSafariBefore -only-testing:KeyboardUITests/KeyboardTests/testSafariAfter
+          check iPhone-17-Pro
           check iPhone-SE-3rd-generation
           exit $failed
-      - uses: actions/upload-artifact@v7
+      - name: Save the pictures on this throwaway branch
         if: always()
-        with: { name: shots, path: "${{ runner.temp }}/shots" }
+        run: |
+          mkdir -p ios-shots
+          for d in "$RUNNER_TEMP"/shots/*/; do
+            n=$(basename "$d"); mkdir -p "ios-shots/$n"; cp "$d/manifest.json" "ios-shots/$n/"
+            for f in "$d"*.png; do sips -s format jpeg -Z 1000 "$f" --out "ios-shots/$n/$(basename "$f" .png).jpg" >/dev/null; done
+          done
+          git checkout -q -f HEAD -- src
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add ios-shots && git commit -qm "Pictures from the iPhone Simulator" && git push -q origin HEAD:claude/ios-keyboard-check
