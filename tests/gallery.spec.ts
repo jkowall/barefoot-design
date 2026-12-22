@@ -251,6 +251,11 @@ for (const [width, height, covered, insets] of [[393, 852, 336, { top: 59, botto
     const typed = await field.boundingBox();
     expect(typed?.y).toBeGreaterThanOrEqual(box?.y ?? 0);
     expect((typed?.y ?? 0) + (typed?.height ?? 0)).toBeLessThanOrEqual(height - covered);
+    // Where there is room for it, the way on shows without scrolling.
+    if (height > 700) {
+      const save = await tank.getByRole("button", { name: "Save the tank" }).boundingBox();
+      expect((save?.y ?? 0) + (save?.height ?? 0)).toBeLessThanOrEqual(height - covered);
+    }
     // Everything goes back once the keyboard closes.
     await keyboard(page, 0);
     expect(await tank.boundingBox()).toEqual(before);
