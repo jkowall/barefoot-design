@@ -27,7 +27,7 @@ tests=$(ls "$work"/dd/Build/Products/*.xctestrun)
 check() {
   code=0; mkdir "ios-shots/$1"
   xcodebuild test-without-building -xctestrun "$tests" -destination "id=$2" -resultBundlePath "$work/$1.xcresult" -parallel-testing-enabled NO > "$work/$1.log" 2>&1 || code=$?
-  { echo "== $1, exit $code"; grep -E 'FRAMES|error:|Test Case|\*\* ' "$work/$1.log" | cut -c1-600; } > "ios-shots/$1/results.txt" || true
+  { echo "== $1, exit $code"; grep -E 'FRAMES|SAVE|error:|Test Case|\*\* ' "$work/$1.log" | cut -c1-600; } > "ios-shots/$1/results.txt" || true
   xcrun xcresulttool export attachments --path "$work/$1.xcresult" --output-path "$work/shots-$1" >/dev/null
   cp "$work/shots-$1/manifest.json" "ios-shots/$1/"
   for f in "$work/shots-$1"/*.png; do sips -s format jpeg -Z 1000 "$f" --out "ios-shots/$1/$(basename "$f" .png).jpg" >/dev/null; done

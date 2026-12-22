@@ -37,6 +37,14 @@ final class KeyboardTests: XCTestCase {
     notes.typeText("Leaks at the valve")
     sleep(1)
     keep("\(name)-3-typed")
+    let save = app.webViews.buttons["Save the tank"].firstMatch
+    print("SAVE \(name) typed=\(save.frame)")
+    // One drag inside the dialog brings the button into view, with the keyboard still up.
+    let start = notes.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+    start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -130)))
+    sleep(1)
+    keep("\(name)-4-dragged")
+    print("SAVE \(name) dragged=\(save.frame) keyboard=\(keyboard.exists ? "\(keyboard.frame)" : "closed")")
   }
 
   private func keep(_ name: String) {
