@@ -57,7 +57,7 @@
 .bf-callout__icon { color: var(--bf-text-muted); }
 .bf-callout__icon .bf-icon { width: 26px; height: 26px; }
 .bf-callout__body { display: grid; min-width: 0; gap: var(--bf-space-1); }
-.bf-callout__title { font-weight: 600; line-height: 1.4; }
+.bf-callout__title { margin: 0; font-family: inherit; font-size: inherit; font-weight: 600; letter-spacing: normal; line-height: 1.4; }
 .bf-callout__text { max-width: var(--bf-measure); color: var(--bf-text-muted); line-height: 1.5; }
 .bf-callout__text:first-child { align-self: center; color: var(--bf-text); }
 .bf-callout__text p + p { margin-top: var(--bf-space-2); }

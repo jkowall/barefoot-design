@@ -1,4 +1,4 @@
-import { type ReactNode, type RefObject, useEffect, useId, useLayoutEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Button, IconButton } from "./Button.js";
 import { CloseIcon } from "./icons.js";
 
@@ -19,26 +19,30 @@ export function useDialogClosing(dialogRef: RefObject<HTMLDialogElement | null>,
  * The frame every dialog shares: a native dialog element (a sheet on phones, centered on wide
  * screens), so focus is held inside and Escape cancels; or an inline panel for the gallery.
  * `focusSelector` names the element that takes focus when it opens. `titleId` names the dialog
- * after its title, so a screen reader announces the dialog by name when it opens.
+ * after its title, so a screen reader announces the dialog by name when it opens. With `mustAnswer`,
+ * only the dialog's own buttons close it, for example a safety notice: leave `onCancel` out.
  */
-export function DialogFrame({ open, onCancel, presentation, focusSelector, titleId, children }: {
+export function DialogFrame({ open, onCancel, presentation, focusSelector, titleId, mustAnswer = false, children }: {
   readonly open: boolean;
   readonly titleId: string;
-  readonly onCancel: () => void;
+  readonly onCancel?: () => void;
+  readonly mustAnswer?: boolean;
   readonly presentation: "modal" | "inline";
   readonly focusSelector: string;
   readonly children: ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  const show = useCallback(() => {
     const dialog = dialogRef.current;
-    if (!dialog || presentation !== "modal") return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      dialog.querySelector<HTMLElement>(focusSelector)?.focus();
-    }
-  }, [open, presentation, focusSelector]);
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>(focusSelector)?.focus();
+  }, [focusSelector]);
+
+  useEffect(() => {
+    if (open && presentation === "modal") show();
+  }, [open, presentation, show]);
   useDialogClosing(dialogRef, open);
 
   if (presentation === "inline") {
@@ -48,11 +52,27 @@ export function DialogFrame({ open, onCancel, presentation, focusSelector, title
     <dialog
       aria-labelledby={open ? titleId : undefined}
       className="bf-dialog"
+      closedby={mustAnswer ? "none" : undefined}
       onCancel={(event) => {
         // React passes on the cancel of a dialog inside this one, which is not this one's to answer.
         if (event.target !== event.currentTarget) return;
         event.preventDefault();
-        onCancel();
+        if (!mustAnswer) onCancel?.();
+      }}
+      onClose={(event) => {
+        // The browser closed it without asking, for example Chrome on a repeated Android back gesture.
+        // It is the app that decides, so the dialog comes back, and the app is asked.
+        if (event.target !== event.currentTarget || !open || event.currentTarget.open) return;
+        show();
+        if (!mustAnswer) onCancel?.();
+      }}
+      onKeyDown={(event) => {
+        // Chrome closes a dialog on a repeated Escape without asking, and stacked ones together. So the
+        // key is answered here, by the dialog it was pressed in, before the browser acts on it.
+        if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+        if ((event.target as Element).closest("dialog") !== event.currentTarget) return;
+        event.preventDefault();
+        if (!mustAnswer) onCancel?.();
       }}
       ref={dialogRef}
     >
@@ -83,6 +103,10 @@ export interface ConfirmDialogProps {
   readonly confirmTone?: "forward" | "irreversible";
   /** An icon for the confirm button, for example the delete icon. */
   readonly confirmIcon?: ReactNode;
+  /** The close button's name for a screen reader, apart from the cancel button's. */
+  readonly closeLabel?: string;
+  /** Only the two buttons close it: Escape does nothing, and there is no close button. */
+  readonly mustAnswer?: boolean;
 }
 
 /**
@@ -91,14 +115,14 @@ export interface ConfirmDialogProps {
  * irreversible. The confirm action names what it does; no button is red, and an irreversible
  * confirmation has no accent button.
  */
-export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel = "Cancel", onConfirm, onCancel, presentation = "modal", confirmTone = "forward", confirmIcon }: ConfirmDialogProps) {
+export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel = "Cancel", onConfirm, onCancel, presentation = "modal", confirmTone = "forward", confirmIcon, closeLabel = "Close", mustAnswer = false }: ConfirmDialogProps) {
   const id = useId();
   return (
-    <DialogFrame focusSelector="[data-dialog-cancel]" onCancel={onCancel} open={open} presentation={presentation} titleId={`${id}-title`}>
+    <DialogFrame focusSelector="[data-dialog-cancel]" mustAnswer={mustAnswer} onCancel={onCancel} open={open} presentation={presentation} titleId={`${id}-title`}>
       <div aria-describedby={`${id}-body`} aria-labelledby={`${id}-title`} className="bf-dialog__panel" role="group">
         <header className="bf-dialog__header">
           <h2 className="bf-dialog__title" id={`${id}-title`}>{title}</h2>
-          <IconButton icon={<CloseIcon />} label={cancelLabel} onClick={onCancel} variant="quiet" />
+          {!mustAnswer && <IconButton icon={<CloseIcon />} label={closeLabel} onClick={onCancel} variant="quiet" />}
         </header>
         <div className="bf-dialog__description" id={`${id}-body`}>{body}</div>
         <footer className="bf-dialog__actions">

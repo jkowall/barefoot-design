@@ -72,6 +72,8 @@ export interface NumberFieldProps {
    * minus key, so this field opens the full keyboard.
    */
   readonly signed?: boolean;
+  /** The whole name for a screen reader, where the visible label needs the page around it. Start it with the visible label, for voice control. */
+  readonly spokenLabel?: string;
   /** An example, never a value: it is gone once something is typed. */
   readonly placeholder?: string;
   readonly onBlur?: FocusEventHandler<HTMLInputElement>;
@@ -90,8 +92,9 @@ export function ReadingGroup({ count, children }: { readonly count: number; read
  * A reading. A text input with a decimal keypad on phones, so what is typed is what is stored:
  * no number spinner, no locale reformatting, no rounding.
  */
-export function NumberField({ label, value, onChange, unit, unitName, hint, hintedBy, flag, flagTone = "alert", required, disabled, name, mark, maxLength, grouped = false, signed = false, placeholder, onBlur, onFocus, onKeyDown, ref }: NumberFieldProps) {
+export function NumberField({ label, value, onChange, unit, unitName, hint, hintedBy, flag, flagTone = "alert", required, disabled, name, mark, maxLength, grouped = false, signed = false, spokenLabel, placeholder, onBlur, onFocus, onKeyDown, ref }: NumberFieldProps) {
   const id = useId();
+  const spokenUnit = unitName ?? unit;
   const hintId = hint ? `${id}-hint` : undefined;
   const flagId = `${id}-flag`;
   const markId = mark ? `${id}-mark` : undefined;
@@ -100,11 +103,12 @@ export function NumberField({ label, value, onChange, unit, unitName, hint, hint
       <div className="bf-number" data-disabled={disabled ? "" : undefined} data-required={required ? "" : undefined}>
         <label className="bf-field__label" htmlFor={id}>
           <span>{label}</span>
-          {(unitName ?? unit) !== undefined && <span className="bf-sr-only">, in {unitName ?? unit}</span>}
+          {spokenUnit !== undefined && <span className="bf-sr-only">, in {spokenUnit}</span>}
           {required && <span className="bf-field__required">Required</span>}
         </label>
         <div className="bf-number__entry">
           <input
+            aria-label={spokenLabel === undefined || spokenUnit === undefined ? spokenLabel : `${spokenLabel}, in ${spokenUnit}`}
             aria-describedby={describedBy(markId, hintedBy, hintId, flag ? flagId : undefined)}
             autoCapitalize="off"
             autoComplete="off"
@@ -163,8 +167,10 @@ export interface TextFieldProps {
   readonly name?: string;
   /** Marks a field this app added. */
   readonly mark?: FieldMarkView;
-  /** The kind of single line, which sets the keyboard on a phone, for example "email". */
-  readonly type?: Extract<HTMLInputTypeAttribute, "text" | "email" | "url" | "tel" | "search">;
+  /** The kind of single line, which sets the keyboard on a phone, for example "email". The value of a "date" is YYYY-MM-DD, whatever way the device shows it. */
+  readonly type?: Extract<HTMLInputTypeAttribute, "text" | "email" | "url" | "tel" | "search" | "date">;
+  /** The whole name for a screen reader, where the visible label needs the page around it. Start it with the visible label, for voice control. */
+  readonly spokenLabel?: string;
   /** What the browser may fill in, for example "email". */
   readonly autoComplete?: string;
   /** The height of a multiline field, in lines. */
@@ -175,7 +181,7 @@ export interface TextFieldProps {
   readonly ref?: Ref<HTMLInputElement | HTMLTextAreaElement>;
 }
 
-export function TextField({ label, value, onChange, hint, error, errorTone = "alert", maxLength, multiline, required, disabled, placeholder, name, mark, type = "text", autoComplete, rows, readOnly = false, ref }: TextFieldProps) {
+export function TextField({ label, value, onChange, hint, error, errorTone = "alert", maxLength, multiline, required, disabled, placeholder, name, mark, type = "text", spokenLabel, autoComplete, rows, readOnly = false, ref }: TextFieldProps) {
   const id = useId();
   const markId = mark ? `${id}-mark` : undefined;
   const hintId = hint ? `${id}-hint` : undefined;
@@ -184,6 +190,7 @@ export function TextField({ label, value, onChange, hint, error, errorTone = "al
   const shared = {
     "aria-describedby": describedBy(markId, hintId, errorId, countId),
     "aria-invalid": error ? true : undefined,
+    "aria-label": spokenLabel,
     autoComplete,
     className: "bf-text-input",
     disabled,
@@ -231,7 +238,7 @@ export interface ChoiceOption<T extends string> {
  * `message` is a flag under the options (for example an InlineFlag saying a choice is needed),
  * tied to the group for a screen reader along with the hint.
  */
-export function SegmentedChoice<T extends string>({ label, value, options, onChange, hint, name, message, mark, joined = false }: {
+export function SegmentedChoice<T extends string>({ label, value, options, onChange, hint, name, message, mark, joined = false, labelShown = false }: {
   readonly label: string;
   readonly value: T | undefined;
   readonly options: readonly ChoiceOption<T>[];
@@ -243,7 +250,10 @@ export function SegmentedChoice<T extends string>({ label, value, options, onCha
   readonly mark?: FieldMarkView;
   /** One row of joined segments, for a control over what a screen shows. The label and the hint are for a screen reader alone. */
   readonly joined?: boolean;
+  /** With `joined`: shows the label and the hint to everyone. */
+  readonly labelShown?: boolean;
 }) {
+  const quiet = joined && !labelShown;
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const messageId = message ? `${id}-message` : undefined;
@@ -251,7 +261,7 @@ export function SegmentedChoice<T extends string>({ label, value, options, onCha
   const describedBy = [markId, messageId, hintId].filter(Boolean).join(" ") || undefined;
   return (
     <fieldset aria-describedby={describedBy} className={joined ? "bf-choice bf-choice--joined" : "bf-choice"}>
-      <legend className={joined ? "bf-sr-only" : "bf-field__label"}>{label}</legend>
+      <legend className={quiet ? "bf-sr-only" : "bf-field__label"}>{label}</legend>
       {mark && <AddedFieldMark id={markId} mark={mark} />}
       <div className="bf-choice__options" data-count={options.length}>
         {options.map((option) => {
@@ -274,7 +284,7 @@ export function SegmentedChoice<T extends string>({ label, value, options, onCha
         })}
       </div>
       {message && <div className="bf-choice__message" id={messageId}>{message}</div>}
-      {hint && <p className={joined ? "bf-sr-only" : "bf-field__hint"} id={hintId}>{hint}</p>}
+      {hint && <p className={quiet ? "bf-sr-only" : "bf-field__hint"} id={hintId}>{hint}</p>}
     </fieldset>
   );
 }

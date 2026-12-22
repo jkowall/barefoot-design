@@ -208,6 +208,7 @@ textarea.bf-text-input[data-rows] { min-height: var(--bf-control-h); }
 }
 
 /* Joined: one row of segments, for what a screen shows. The chosen one is filled and heavier. */
+.bf-choice--joined > .bf-field__label { font-size: 15px; }
 .bf-choice--joined .bf-choice__options { display: flex; gap: 0; }
 .bf-choice--joined .bf-choice__option { min-height: var(--bf-target-min); flex: 1 1 0; justify-content: center; padding: var(--bf-space-1); border-radius: 0; font-size: 15px; font-weight: 600; text-align: center; }
 .bf-choice--joined .bf-choice__option + .bf-choice__option { border-left-width: 0; }

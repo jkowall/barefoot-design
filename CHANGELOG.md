@@ -15,16 +15,23 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 - `labelHidden` and `action`, a button beside the list, on `SelectField`.
 - A `Callout` without a title, for a single sentence.
 - `placement="top"` on `NavBar`, the row for a wide screen. The app decides from which width it shows.
+- `spokenLabel` on `NumberField`, `TextField`, `SelectField` and `Checkbox`, a fuller name for a screen reader.
+- `mustAnswer` on `DialogFrame` and `ConfirmDialog`, for a notice that only its own buttons close.
+- `error`, `errorTone` and `ref` on `SelectField`, a "date" `type` on `TextField`, and `partly` on `Checkbox`, with `PartlyIcon`.
+- `labelShown` on a joined `SegmentedChoice`, and `headingLevel` on `Callout`.
+- `NavBar` items without `href`, which are buttons, and `count` with `countLabel`.
 - `ChevronDownIcon`, `ChevronUpIcon`, `TankIcon`, and `Icon`, the frame in which an app draws its own icons.
 
 ### Changed
 
 - The boxes of a `NumberRow` have the same height, and a unit too long to stand beside its label goes under it.
+- The close button of a `ConfirmDialog` is named "Close", or its `closeLabel`, and no longer the same as the cancel button. A test that finds it by the cancel label needs a change.
 - A `TextField` without `onChange` looks different from one that can be typed in.
 
 ### Fixed
 
 - A `Menu` without items leaves no gap and no second line. `items` can now be left out.
+- A repeated Escape no longer closes a dialog in Chrome behind the app's back, after which it could not be opened again.
 - Escape in a dialog opened from another dialog closes only the one on top.
 - Closing a dialog returns focus to what opened it, also when the app removes it from the page instead of setting `open` to false, and when a menu opened it.
 

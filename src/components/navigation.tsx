@@ -3,7 +3,13 @@ import { IconButton } from "./Button.js";
 import { useDialogClosing } from "./dialog.js";
 import { CautionIcon, ChevronRightIcon, CloseIcon, ExternalIcon } from "./icons.js";
 
-export interface NavItem { readonly key: string; readonly label: string; readonly icon: ReactNode; readonly href: string }
+export interface NavItem { readonly key: string; readonly label: string; readonly icon: ReactNode;
+  /** Leave it out for a place without an address: the item is then a button, and `onNavigate` is told. */
+  readonly href?: string;
+  /** How many things wait there. Shown when above zero. */
+  readonly count?: number;
+  /** The count in words for a screen reader, for example "3 saved plans". */
+  readonly countLabel?: string }
 export interface NavBarProps { readonly items: readonly NavItem[]; readonly active: string; readonly inline?: boolean; /** Its name for a screen reader. */ readonly label?: string; readonly onNavigate?: (key: string) => void;
   /** "bottom" (the default) is a phone's. "top" is one row of words beside icons for a wide screen, in the app's own header: the app decides from which width. */
   readonly placement?: "bottom" | "top" }
@@ -11,12 +17,17 @@ export interface NavBarProps { readonly items: readonly NavItem[]; readonly acti
 export function NavBar({ items, active, inline, label = "Primary", onNavigate, placement = "bottom" }: NavBarProps) {
   return (
     <nav aria-label={label} className={`bf-nav bf-nav--${placement}${inline ? " bf-nav--inline" : ""}`} data-count={items.length}>
-      {items.map((item) => (
-        <a aria-current={item.key === active ? "page" : undefined} className="bf-nav__item" data-active={item.key === active ? "" : undefined} href={item.href} key={item.key}
-          onClick={onNavigate ? (event) => { event.preventDefault(); onNavigate(item.key); } : undefined}>
-          {item.icon}<span className="bf-nav__label">{item.label}</span>
-        </a>
-      ))}
+      {items.map((item) => {
+        const shared = { "aria-current": item.key === active ? "page" as const : undefined, className: "bf-nav__item", "data-active": item.key === active ? "" : undefined };
+        const content = (
+          <>
+            {item.icon}<span className="bf-nav__label">{item.label}</span>
+            {item.count !== undefined && item.count > 0 && <><span aria-hidden="true" className="bf-nav__count">{item.count}</span><span className="bf-sr-only">, {item.countLabel ?? item.count}</span></>}
+          </>
+        );
+        if (item.href === undefined) return <button {...shared} key={item.key} onClick={() => onNavigate?.(item.key)} type="button">{content}</button>;
+        return <a {...shared} href={item.href} key={item.key} onClick={onNavigate ? (event) => { event.preventDefault(); onNavigate(item.key); } : undefined}>{content}</a>;
+      })}
     </nav>
   );
 }
@@ -96,6 +107,7 @@ export function Menu({ label, head, items = [], children, presentation = "inline
       className="bf-menu"
       onCancel={(event) => { if (event.target !== event.currentTarget) return; event.preventDefault(); onClose?.(); }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose?.(); }}
+      onClose={(event) => { if (event.target === event.currentTarget && open && !event.currentTarget.open) onClose?.(); }}
       ref={dialogRef}
     >
       {open && content}

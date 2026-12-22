@@ -209,6 +209,11 @@ export function GaugeIcon(props: IconProps) {
   return <Icon {...props}><path d="M4.5 17a8 8 0 1 1 15 0" /><path d="m12 14 3.5-5" /><circle cx="12" cy="14.5" r="1.25" fill="currentColor" stroke="none" /></Icon>;
 }
 
+/** Some of a group is picked: a dash. */
+export function PartlyIcon(props: IconProps) {
+  return <Icon {...props}><path d="M6 12h12" /></Icon>;
+}
+
 /** A dive tank: a cylinder with its valve. */
 export function TankIcon(props: IconProps) {
   return <Icon {...props}><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0v8a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5z" /><path d="M12 7V3.5M9.5 3.5H15" /></Icon>;
