@@ -51,7 +51,9 @@ npm run test:ui
 2. The owner tags the merge commit with a signed tag, `git tag -s vx.y.z -m "Barefoot Design x.y.z"`, and pushes it.
 3. The [release workflow](.github/workflows/release.yml) checks the signature, the version and the changelog, runs `npm run check`, and makes the GitHub release.
 
-The workflow does not publish to npm. Nothing is published there yet, and `"private": true` in `package.json` blocks it until the owner decides.
+4. With the owner's OK, publish from the tagged commit with `npm publish`. The build runs first, and the owner approves it on npm with their second factor.
+
+The workflow does not publish to npm, and the repository holds no npm token. A version on npm can't be replaced, so a mistake is fixed in a new version.
 
 ## License
 

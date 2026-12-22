@@ -10,7 +10,7 @@ Before planning, reviewing, or editing, read this file and `design.md` from disk
 
 The package holds what the apps share: colors for two themes, type, spacing, an accent for each app, and React components for buttons, fields, warnings, dialogs, navigation and menus. An app's badge, its places in the navigation and its main screen stay in that app.
 
-Version 0.1.0 is a first version. No app uses it yet, and it is not on npm. Never describe a planned item as existing in code, comments, tests, or documentation. What is not settled is listed under "Still open" in `design.md`.
+Version 0.1.0 is a first version. It is on npm, and no app uses it yet. Never describe a planned item as existing in code, comments, tests, or documentation. What is not settled is listed under "Still open" in `design.md`.
 
 ## Technology
 
@@ -46,7 +46,7 @@ npm run build      # Type check, then build dist/
 npm run check      # lint, test, and build
 ```
 
-No other scripts exist. Do not document or call a script that is not in `package.json`.
+`prepublishOnly` runs `npm run check` before a publish. No other scripts exist. Do not document or call a script that is not in `package.json`.
 
 ## Design and safety rules
 
@@ -84,7 +84,7 @@ Do not change these unless the request explicitly requires it:
 
 - The colors, the accents, and the limits in `tests/colors.test.ts`
 - The names of exported tokens, components and CSS files
-- `"private": true` in `package.json`, which stops publishing
+- The package name and `publishConfig` in `package.json`
 
 ## Git, commit, and release policy
 
