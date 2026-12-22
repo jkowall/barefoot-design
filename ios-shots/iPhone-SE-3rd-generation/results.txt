@@ -1,14 +1,22 @@
 == iPhone-SE-3rd-generation, exit 0
 Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' started.
-FRAMES app-after screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 111.0, 333.0, 212.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -66.0, 101.0, 33.0)
-Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' passed (15.778 seconds).
+FRAMES app-after screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 98.0, 333.0, 212.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -79.0, 101.0, 33.0)
+SAVE app-after typed=(21.0, 329.0, 333.0, 49.0)
+SAVE app-after dragged=(21.0, 206.0, 333.0, 49.0) keyboard=(0.0, 451.0, 375.0, 216.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' passed (22.129 seconds).
 Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' started.
 FRAMES app-before screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 63.0, 333.0, 213.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -114.0, 101.0, 35.0)
-Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' passed (15.367 seconds).
+SAVE app-before typed=(21.0, 295.0, 333.0, 49.0)
+SAVE app-before dragged=(21.0, 206.0, 333.0, 50.0) keyboard=(0.0, 451.0, 375.0, 216.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' passed (20.249 seconds).
 Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' started.
-FRAMES safari-after screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 79.0, 333.0, 212.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -98.0, 101.0, 34.0)
-Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' passed (34.340 seconds).
+FRAMES safari-after screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 98.0, 333.0, 212.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -79.0, 101.0, 34.0)
+SAVE safari-after typed=(21.0, 329.0, 333.0, 49.0)
+SAVE safari-after dragged=(21.0, 174.0, 333.0, 49.0) keyboard=(0.0, 451.0, 375.0, 216.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' passed (35.988 seconds).
 Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' started.
 FRAMES safari-before screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 57.0, 333.0, 213.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -120.0, 101.0, 34.0)
-Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' passed (25.152 seconds).
+SAVE safari-before typed=(21.0, 288.0, 333.0, 50.0)
+SAVE safari-before dragged=(21.0, 238.0, 333.0, 50.0) keyboard=(0.0, 451.0, 375.0, 216.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' passed (27.708 seconds).
 ** TEST EXECUTE SUCCEEDED **
