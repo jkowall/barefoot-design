@@ -4,11 +4,12 @@
 .bf-number-row[data-count="3"] { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); }
 .bf-number-row > .bf-field { grid-row: span 2; row-gap: 0; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
 .bf-number-row > .bf-field > .bf-field__about { align-content: start; margin-top: var(--bf-space-2); }
-.bf-number-row .bf-number { display: flex; min-height: 66px; flex-wrap: wrap; align-items: baseline; align-content: space-between; gap: 0 var(--bf-space-1); padding: 6px 10px 0; }
+.bf-number-row[data-stacked] { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); row-gap: var(--bf-space-2); }
+.bf-number-row .bf-number { container-type: inline-size; display: flex; min-height: 66px; flex-wrap: wrap; align-items: baseline; align-content: space-between; gap: 0 var(--bf-space-1); padding: 6px 10px 0; }
 /* The whole box is the target: its label is part of the field. */
 .bf-number-row .bf-number > .bf-field__label { min-width: 0; flex: 1 1 auto; padding: 0; font-size: var(--bf-text-sm); overflow-wrap: anywhere; }
 .bf-number-row .bf-number__entry { display: contents; }
-.bf-number-row .bf-number__input { min-height: 38px; flex: 1 0 100%; order: 1; font-size: 1.625rem; }
+.bf-number-row .bf-number__input { min-height: 38px; flex: 1 0 100%; order: 1; font-size: clamp(1rem, calc(100cqi / (var(--bf-characters, 1) * .62)), 1.625rem); }
 .bf-number-row .bf-number__unit { max-width: 100%; padding: 0; font-size: var(--bf-text-sm); line-height: 1.35; }
 
 @media (max-width: 359px) {

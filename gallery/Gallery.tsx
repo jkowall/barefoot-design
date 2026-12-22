@@ -52,6 +52,7 @@ export function Gallery() {
   const [temperature, setTemperature] = useState("-4");
   const [email, setEmail] = useState("");
   const [oxygen, setOxygen] = useState("18");
+  const [pressure, setPressure] = useState("3000");
   const [gas, setGas] = useState("air");
   const [mixed, setMixed] = useState(true);
   const [boost, setBoost] = useState(false);
@@ -87,7 +88,7 @@ export function Gallery() {
             <NumberRow label="Target">
               <NumberField label="Oxygen" onChange={setOxygen} unit="%" unitName="percent" value={oxygen} />
               <NumberField label="Helium" onChange={() => undefined} unit="%" unitName="percent" value="45" />
-              <NumberField label="Pressure" onChange={() => undefined} unit="PSI" value="3000" />
+              <NumberField label="Pressure" onChange={setPressure} unit="PSI" value={pressure} />
             </NumberRow>
           )} flag={<InlineFlag tone="alert">This mix can&rsquo;t be made from the tank as it is.</InlineFlag>} name="Blender"
             places={[["Blend", <ScrubberIcon key="i" />], ["Top-off", <GaugeIcon key="i" />], ["Multi-gas", <TableIcon key="i" />], ["Utilities", <SettingsIcon key="i" />]]} />
@@ -161,7 +162,10 @@ export function Gallery() {
       <DialogFrame focusSelector="[data-dialog-first]" mustAnswer open={notice} presentation="modal" titleId="notice">
         <div className="bf-dialog__panel">
           <header className="bf-dialog__header"><h2 className="bf-dialog__title" id="notice">Before you plan a dive</h2></header>
-          <div className="bf-dialog__description">A plan is a calculation, not a promise. Check it against your training and your own tables.</div>
+          <div className="bf-dialog__description">
+            <p>A plan is a calculation, not a promise. Check it against your training and your own tables.</p>
+            {["It does not know how you feel today, how cold the water is, or how hard you will work.", "Analyze every gas yourself, and mark the tank with what you read.", "Carry a second plan, for a longer or a deeper dive than the one you mean to do.", "Dive only the plan that your whole team has read and agreed to.", "If the dive changes under water, follow your training, not this screen.", "The numbers here come from a model of a body. Yours can differ, on any day, and no setting makes a dive free of risk."].map((line) => <p key={line}>{line}</p>)}
+          </div>
           <footer className="bf-dialog__actions"><Button data-dialog-first="" onClick={() => setNotice(false)} variant="primary">I understand</Button></footer>
         </div>
       </DialogFrame>

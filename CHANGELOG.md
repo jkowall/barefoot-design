@@ -4,6 +4,12 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+### Fixed
+
+- A long number in a `NumberRow` is never cut off. Its digits get smaller, and when that isn't enough, the fields of the row stand one below the other.
+- A dialog or menu that fills a phone stays clear of the clock and the camera.
+- A dialog longer than the screen opens at its start. Focus goes to its title when the button it would go to is out of view.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
