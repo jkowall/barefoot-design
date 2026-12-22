@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import {
-  AppSwitcher, Button, Callout, ChartIcon, Checkbox, ConfirmDialog, DeleteIcon, DiveIcon, EmptyState, GaugeIcon, HistoryIcon, IconButton, InlineFlag, ListIcon, Menu, NavBar, NoteIcon,
+  AppSwitcher, Avatar, AvatarButton, Button, Callout, ChartIcon, Checkbox, ConfirmDialog, DeleteIcon, DiveIcon, EmptyState, GaugeIcon, HistoryIcon, IconButton, InlineFlag, ListIcon, Menu, NavBar, NoteIcon,
   NumberField, NumberRow, PlusIcon, RunIcon, ScrubberIcon, SegmentedChoice, SelectField, SettingsIcon, Slider, StatusBadge, type StatusTone, TableIcon, TextField, TodayIcon, Toggle,
 } from "../src/index.js";
 
@@ -53,7 +53,8 @@ export function Gallery() {
   const menuItems = [
     { title: "Units", value: "Metric", icon: <GaugeIcon /> },
     { title: "Sync", value: "Needs you", attention: true, icon: <HistoryIcon /> },
-    { title: "Guide", external: true, icon: <NoteIcon /> },
+    { title: "Settings", href: "#settings", icon: <SettingsIcon /> },
+    { title: "Guide", href: "https://example.com/guide", external: true, icon: <NoteIcon /> },
   ];
 
   return (
@@ -115,7 +116,7 @@ export function Gallery() {
       </Section>
 
       <Section title="Menu, dialog and empty state">
-        <div className="g-row"><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button></div>
+        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button></div>
         <div className="g-grid">
           <Menu head={<strong>Barefoot</strong>} items={menuItems} label="Sample menu">
             <AppSwitcher apps={[

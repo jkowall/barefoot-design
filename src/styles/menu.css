@@ -66,3 +66,30 @@
 }
 
 .bf-menu--inline { width: 100%; max-width: 24rem; max-height: none; margin: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
+
+/* A person's initials. The disc is neutral and never a state. An app may put its own color behind them
+   with --bf-avatar-fill and --bf-avatar-ink: never red, which would read as a failure on a button. */
+.bf-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 2px solid var(--bf-avatar-edge);
+  border-radius: 50%;
+  color: var(--bf-avatar-ink, var(--bf-avatar-light));
+  background: var(--bf-avatar-fill, var(--bf-avatar-black));
+  font-family: var(--bf-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.bf-avatar .bf-icon { width: 22px; height: 22px; }
+.bf-avatar[data-large] { width: 60px; height: 60px; font-size: 25px; }
+.bf-avatar[data-large] .bf-icon { width: 32px; height: 32px; }
+
+.bf-avatar-button { position: relative; display: inline-grid; width: var(--bf-control-h); height: var(--bf-control-h); flex: none; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.bf-avatar-button:hover .bf-avatar { border-color: var(--bf-text); }
+.bf-avatar-button__mark { position: absolute; right: 0; bottom: 0; display: grid; width: 20px; height: 20px; place-items: center; border: 2px solid var(--bf-bg); border-radius: 50%; color: var(--bf-caution-ink); background: var(--bf-caution); }
+.bf-avatar-button__mark .bf-icon { width: 12px; height: 12px; stroke-width: 2.5; }

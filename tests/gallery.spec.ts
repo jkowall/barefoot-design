@@ -36,10 +36,26 @@ test("opens the menu and closes it with Escape, the close button and a press out
   await page.setViewportSize({ width: 1000, height: 800 });
   await page.goto("/");
   const menu = page.getByRole("dialog", { name: "Menu", exact: true });
-  const open = async () => { await page.getByRole("button", { name: "Open the menu" }).click(); await expect(menu).toBeVisible(); };
+  const open = async () => { await page.getByRole("button", { name: "Open the menu", exact: true }).click(); await expect(menu).toBeVisible(); };
   await open(); await page.keyboard.press("Escape"); await expect(menu).toBeHidden();
   await open(); await menu.getByRole("button", { name: "Close" }).click(); await expect(menu).toBeHidden();
   await open(); await page.mouse.click(20, 700); await expect(menu).toBeHidden();
+});
+
+test("opens the menu from the initials, and gives a row with an address a real link", async ({ page }) => {
+  await page.goto("/");
+  const initials = page.getByRole("button", { name: "Open Sam Rivera's menu" });
+  await expect(initials).toHaveText("SR");
+  await initials.click();
+  const menu = page.getByRole("dialog", { name: "Menu", exact: true });
+  await expect(menu.getByRole("link", { name: "Settings", exact: true })).toHaveAttribute("href", "#settings");
+  await expect(menu.getByRole("link", { name: "Settings", exact: true })).not.toHaveAttribute("target");
+  const guide = menu.getByRole("link", { name: "Guide (opens in a new tab)" });
+  await expect(guide).toHaveAttribute("target", "_blank");
+  await expect(guide).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(menu.getByRole("button", { name: /Units/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(initials).toBeFocused();
 });
 
 test("opens a confirmation on Cancel, so a stray Enter changes nothing", async ({ page }) => {

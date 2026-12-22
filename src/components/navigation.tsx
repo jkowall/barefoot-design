@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
 import { IconButton } from "./Button.js";
 import { CautionIcon, ChevronRightIcon, CloseIcon, ExternalIcon } from "./icons.js";
 
@@ -18,7 +18,18 @@ export function NavBar({ items, active, inline, label = "Primary", onNavigate }:
   );
 }
 
-export interface MenuItem { readonly title: string; readonly icon: ReactNode; readonly value?: string; readonly attention?: boolean; readonly external?: boolean; readonly onChoose?: () => void }
+export interface MenuItem {
+  readonly title: string;
+  readonly icon: ReactNode;
+  readonly value?: string;
+  readonly attention?: boolean;
+  /** The row leads out of the app. With href, it opens in a new tab and says so to a screen reader. */
+  readonly external?: boolean;
+  /** Makes the row a real link, which can be copied or opened in a new tab. Without it, the row is a button. */
+  readonly href?: string;
+  /** Runs on a press. On a link, call event.preventDefault() to navigate inside the app instead. */
+  readonly onChoose?: (event: MouseEvent<HTMLElement>) => void;
+}
 export interface MenuProps {
   readonly label: string;
   readonly head?: ReactNode;
@@ -29,6 +40,22 @@ export interface MenuProps {
   /** For "modal": whether it is open, and what closes it (Escape, the close button, or a press outside). */
   readonly open?: boolean;
   readonly onClose?: () => void;
+}
+
+function MenuRow({ item }: { readonly item: MenuItem }) {
+  const content = (
+    <>
+      {item.icon}
+      <span className="bf-menu__words">
+        <span className="bf-menu__title">{item.title}</span>
+        {item.value !== undefined && <span className="bf-menu__value" data-attention={item.attention ? "" : undefined}>{item.attention && <CautionIcon />}{item.value}</span>}
+        {item.href !== undefined && item.external && <span className="bf-sr-only">(opens in a new tab)</span>}
+      </span>
+      {item.external ? <ExternalIcon className="bf-icon bf-menu__chevron" /> : <ChevronRightIcon className="bf-icon bf-menu__chevron" />}
+    </>
+  );
+  if (item.href === undefined) return <button className="bf-menu__item" onClick={item.onChoose} type="button">{content}</button>;
+  return <a className="bf-menu__item" href={item.href} onClick={item.onChoose} {...(item.external ? { rel: "noopener noreferrer", target: "_blank" } : {})}>{content}</a>;
 }
 
 /** The menu at the end of the navigation. Its header, items and footer are the app's own. */
@@ -50,18 +77,7 @@ export function Menu({ label, head, items, children, presentation = "inline", op
         </header>
       )}
       <ul className="bf-menu__list">
-        {items.map((item) => (
-          <li key={item.title}>
-            <button className="bf-menu__item" onClick={item.onChoose} type="button">
-              {item.icon}
-              <span className="bf-menu__words">
-                <span className="bf-menu__title">{item.title}</span>
-                {item.value !== undefined && <span className="bf-menu__value" data-attention={item.attention ? "" : undefined}>{item.attention && <CautionIcon />}{item.value}</span>}
-              </span>
-              {item.external ? <ExternalIcon className="bf-icon bf-menu__chevron" /> : <ChevronRightIcon className="bf-icon bf-menu__chevron" />}
-            </button>
-          </li>
-        ))}
+        {items.map((item) => <li key={item.title}><MenuRow item={item} /></li>)}
       </ul>
       {children && <div className="bf-menu__foot">{children}</div>}
     </>

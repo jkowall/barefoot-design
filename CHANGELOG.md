@@ -4,6 +4,11 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+### Added
+
+- `AvatarButton`, a round button with a person's initials that opens their menu, with `Avatar` for the disc alone and `initialsOf` for the letters.
+- `href` on a `Menu` item, which makes its row a real link. With `external` it opens in a new tab.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
