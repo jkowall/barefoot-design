@@ -43,6 +43,8 @@ export function Gallery() {
   const [theme, setTheme] = useState<Theme>(query.get("theme") === "light-hc" ? "light-hc" : "dark");
   const [app, setApp] = useState<App>((query.get("app") as App | null) ?? "choptima");
   const [dialog, setDialog] = useState(false);
+  const [tankName, setTankName] = useState("Left bailout");
+  const [tankNotes, setTankNotes] = useState("");
   const [menu, setMenu] = useState(false);
   const [apps, setApps] = useState(false);
   const [tank, setTank] = useState(false);
@@ -183,6 +185,8 @@ export function Gallery() {
       <DialogFrame focusSelector="[data-dialog-first]" onCancel={() => setDiscard(true)} open={tank} presentation="modal" titleId="edit-tank">
         <div className="bf-dialog__panel">
           <header className="bf-dialog__header"><h2 className="bf-dialog__title" id="edit-tank">Edit a tank</h2></header>
+          <TextField label="Name" onChange={setTankName} value={tankName} />
+          <TextField label="Notes" multiline onChange={setTankNotes} rows={8} value={tankNotes} />
           <footer className="bf-dialog__actions"><Button data-dialog-first="" onClick={() => setDiscard(true)}>Discard the changes</Button><Button onClick={() => setTank(false)} variant="primary">Save the tank</Button></footer>
         </div>
         <ConfirmDialog body="The tank stays as it was saved." cancelLabel="Keep editing" confirmLabel="Discard the changes" confirmTone="irreversible" onCancel={() => setDiscard(false)} onConfirm={() => { setDiscard(false); setTank(false); }} open={discard} title="Discard the changes?" />

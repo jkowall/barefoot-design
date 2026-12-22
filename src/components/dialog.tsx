@@ -1,6 +1,7 @@
 import { type ReactNode, type RefObject, useCallback, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Button, IconButton } from "./Button.js";
 import { CloseIcon } from "./icons.js";
+import { useKeyboardRoom } from "./keyboard.js";
 
 /**
  * Closes a native dialog in the layout phase, ahead of any dialog that opens in the same update, and
@@ -55,6 +56,7 @@ export function DialogFrame({ open, onCancel, presentation, focusSelector, title
     if (open && presentation === "modal") show();
   }, [open, presentation, show]);
   useDialogClosing(dialogRef, open);
+  useKeyboardRoom(dialogRef, open && presentation === "modal");
 
   if (presentation === "inline") {
     return <div className="bf-dialog bf-dialog--inline">{children}</div>;
