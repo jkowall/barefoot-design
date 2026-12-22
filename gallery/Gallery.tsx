@@ -28,13 +28,13 @@ function Section({ title, children }: { readonly title: string; readonly childre
 }
 
 function AppSample({ app, name, action, field, flag, places }: {
-  readonly app: App; readonly name: string; readonly action: string; readonly field: ReactNode; readonly flag: ReactNode; readonly places: readonly (readonly [string, ReactNode])[];
+  readonly app: App; readonly name: string; readonly action: string; readonly field: ReactNode; readonly flag: ReactNode; readonly places: readonly (readonly [string, ReactNode, number?])[];
 }) {
   return (
     <article className="g-app" data-app={app} data-testid={`app-${app}`}>
       <header className="bf-stage"><div className="bf-stage__bar"><h3 className="bf-stage__title">{name}</h3><StatusBadge tone="active">Now</StatusBadge></div></header>
       <div className="g-app__panel">{field}{flag}<Button block size="large" variant="primary">{action}</Button><Button block>Back</Button></div>
-      <NavBar active={places[0][0]} inline items={places.map(([label, icon]) => ({ key: label, label, icon, href: `#${label}` }))} label={`${name} places`} onNavigate={() => undefined} />
+      <NavBar active={places[0][0]} inline items={places.map(([label, icon, count]) => ({ key: label, label, icon, count, countLabel: count === undefined ? undefined : `${count} saved`, href: app === "planner" ? undefined : `#${label}` }))} label={`${name} places`} onNavigate={() => undefined} />
     </article>
   );
 }
@@ -47,6 +47,7 @@ export function Gallery() {
   const [apps, setApps] = useState(false);
   const [tank, setTank] = useState(false);
   const [units, setUnits] = useState(false);
+  const [notice, setNotice] = useState(false);
   const [discard, setDiscard] = useState(false);
   const [temperature, setTemperature] = useState("-4");
   const [email, setEmail] = useState("");
@@ -96,7 +97,7 @@ export function Gallery() {
               <NumberField label="Bottom time" onChange={() => undefined} unit="min" unitName="minutes" value="25" />
             </NumberRow>
           )} flag={<InlineFlag tone="caution">Gas density is above 5.2 g/L at 60 m.</InlineFlag>} name="Planner"
-            places={[["Plan", <DiveIcon key="i" />], ["Tanks", <ScrubberIcon key="i" />], ["Tools", <ListIcon key="i" />]]} />
+            places={[["Plan", <DiveIcon key="i" />], ["Tanks", <ScrubberIcon key="i" />, 3], ["Tools", <ListIcon key="i" />]]} />
         </div>
       </Section>
 
@@ -110,7 +111,7 @@ export function Gallery() {
         <div className="g-row">{TONES.map(([tone, word]) => <StatusBadge key={tone} tone={tone}>{word}</StatusBadge>)}</div>
         <div className="g-grid">
           <Callout title="Analyze after the gas has mixed" tone="info">The analyzer&rsquo;s reading is the one that counts.</Callout>
-          <Callout title="Drain the tank first" tone="caution">It holds more helium than the new mix needs.</Callout>
+          <Callout headingLevel={3} title="Drain the tank first" tone="caution">It holds more helium than the new mix needs.</Callout>
           <Callout title="This blend can&rsquo;t be made" tone="alert">Oxygen pressure is 1.72 at 60 m, above your limit of 1.6.</Callout>
           <Callout tone="caution">Real gas behavior isn&rsquo;t available for this mix, so ideal gas was used.</Callout>
         </div>
@@ -134,6 +135,10 @@ export function Gallery() {
           <SegmentedChoice label="Units" onChange={() => undefined} options={[{ value: "m", label: "Metric" }, { value: "i", label: "Imperial" }]} value="m" />
           <Toggle checked={boost} description="Used when the bank is low." label="Booster pump" onChange={setBoost} />
           <Checkbox checked={mixed} description="Left out of the plan when off." label="Travel gas" onChange={setMixed} />
+          <Checkbox checked={false} description="Two of three are in the plan." label="All bailout tanks" onChange={() => undefined} partly />
+          <SelectField error={<InlineFlag tone="alert">This tank is no longer saved.</InlineFlag>} label="Source" onChange={() => undefined} options={[{ value: "", label: "Choose a tank" }]} spokenLabel="Source for the bottom gas" value="" />
+          <TextField label="Analyzed on" onChange={() => undefined} type="date" value="2026-12-22" />
+          <SegmentedChoice hint="Shown on every depth." joined label="Depths in" labelShown onChange={() => undefined} options={[{ value: "m", label: "Meters" }, { value: "ft", label: "Feet" }]} value="m" />
           <Slider display={`${depth} m`} label="Try a depth" max={120} min={0} onChange={setDepth} value={depth} />
         </div>
       </Section>
@@ -144,7 +149,7 @@ export function Gallery() {
       </Section>
 
       <Section title="Menu, dialog and empty state">
-        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setApps(true)}>Open the apps</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button><Button onClick={() => setTank(true)}>Edit a tank</Button></div>
+        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setApps(true)}>Open the apps</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button><Button onClick={() => setTank(true)}>Edit a tank</Button><Button onClick={() => setNotice(true)}>Read the notice</Button></div>
         <div className="g-grid">
           <Menu head={<strong>Barefoot</strong>} items={menuItems} label="Sample menu">
             <AppSwitcher apps={FAMILY} />
@@ -153,6 +158,13 @@ export function Gallery() {
         </div>
       </Section>
 
+      <DialogFrame focusSelector="[data-dialog-first]" mustAnswer open={notice} presentation="modal" titleId="notice">
+        <div className="bf-dialog__panel">
+          <header className="bf-dialog__header"><h2 className="bf-dialog__title" id="notice">Before you plan a dive</h2></header>
+          <div className="bf-dialog__description">A plan is a calculation, not a promise. Check it against your training and your own tables.</div>
+          <footer className="bf-dialog__actions"><Button data-dialog-first="" onClick={() => setNotice(false)} variant="primary">I understand</Button></footer>
+        </div>
+      </DialogFrame>
       {units && (
         <DialogFrame focusSelector="[data-dialog-first]" onCancel={() => setUnits(false)} open presentation="modal" titleId="units">
           <div className="bf-dialog__panel">

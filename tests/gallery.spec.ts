@@ -154,3 +154,51 @@ test("returns focus to the menu button after a dialog the menu opened", async ({
     await expect(button).toBeFocused();
   }
 });
+
+test("keeps a notice open until it is answered, however often Escape is pressed", async ({ page }) => {
+  await page.goto("/");
+  const opener = page.getByRole("button", { name: "Read the notice" });
+  await opener.click();
+  const notice = page.getByRole("dialog", { name: "Before you plan a dive" });
+  for (let press = 0; press < 4; press += 1) await page.keyboard.press("Escape");
+  await expect(notice).toBeVisible();
+  const answer = notice.getByRole("button", { name: "I understand" });
+  await expect(answer).toBeFocused();
+  await answer.click();
+  await expect(notice).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(notice).toBeVisible();
+});
+
+test("asks again when Escape is repeated over a dialog the app keeps open", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Edit a tank" }).click();
+  const tank = page.getByRole("dialog", { name: "Edit a tank" });
+  const discard = page.getByRole("dialog", { name: "Discard the changes?" });
+  for (let press = 0; press < 3; press += 1) {
+    await page.keyboard.press("Escape");
+    await expect(discard).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(discard).toBeHidden();
+    await expect(tank).toBeVisible();
+  }
+});
+
+test("names the two ways out of a confirmation differently", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open the dialog" }).click();
+  const names = await page.getByRole("dialog", { name: "Update the tank in this plan?" }).getByRole("button").evaluateAll((all) => all.map((button) => button.getAttribute("aria-label") ?? button.textContent));
+  expect(names).toEqual(["Close", "Cancel", "Update the plan"]);
+});
+
+test("speaks the fuller names, the partly picked box, and a place's count", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("combobox", { name: "Source for the bottom gas", exact: true })).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByRole("combobox", { name: "Source for the bottom gas" })).toHaveAccessibleDescription(/no longer saved/);
+  expect(await page.getByRole("checkbox", { name: "All bailout tanks" }).evaluate((box: HTMLInputElement) => box.indeterminate)).toBe(true);
+  await expect(page.getByRole("heading", { level: 3, name: /Drain the tank first/ })).toBeVisible();
+  const places = page.getByTestId("app-planner").getByRole("navigation");
+  await expect(places.getByRole("button", { name: /^Tanks\s*, 3 saved$/ })).toBeVisible();
+  await expect(places.getByRole("button", { name: "Plan", exact: true })).toHaveAttribute("aria-current", "page");
+});

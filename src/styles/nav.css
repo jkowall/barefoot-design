@@ -9,6 +9,8 @@
   justify-content: center;
   gap: var(--bf-space-1);
   padding: var(--bf-space-1);
+  border: 0;
+  background: transparent;
   border-radius: var(--bf-radius-lg);
   color: var(--bf-text-muted);
   font-size: 13px;
@@ -33,6 +35,22 @@
 @media (hover: hover) {
   .bf-nav__item:not([data-active]):hover { color: var(--bf-text); }
 }
+/* A count is neutral: it says how many, never that something is wrong. */
+.bf-nav__count {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: var(--bf-radius-pill);
+  color: var(--bf-bg);
+  background: var(--bf-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 16px;
+}
+.bf-nav--top .bf-nav__count { position: static; }
 .bf-nav--bottom {
   position: fixed;
   right: 0;

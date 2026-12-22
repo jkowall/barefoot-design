@@ -63,16 +63,17 @@ export function InlineFlag({ tone, children, id }: { readonly tone: MessageTone;
  * reader once, when it mounts.
  */
 /** A message in the page. Without a title, for a single sentence, its text carries the tone's word for a screen reader. */
-export function Callout({ tone, title, children, actions, announce = false }: { readonly tone: MessageTone; readonly title?: string; readonly children?: ReactNode; readonly actions?: ReactNode; readonly announce?: boolean }) {
+export function Callout({ tone, title, headingLevel, children, actions, announce = false }: { readonly tone: MessageTone; /** Makes the title a heading of this level, so that a screen reader can jump to it. */ readonly headingLevel?: 2 | 3 | 4; readonly title?: string; readonly children?: ReactNode; readonly actions?: ReactNode; readonly announce?: boolean }) {
+  const Title = headingLevel === undefined ? "p" : `h${headingLevel}` as const;
   return (
     <aside className="bf-callout" data-tone={tone} role={announce ? "alert" : "note"}>
       <span className="bf-callout__icon">{toneIcon(tone)}</span>
       <div className="bf-callout__body">
         {title !== undefined && (
-          <p className="bf-callout__title">
+          <Title className="bf-callout__title">
             <span className="bf-sr-only">{TONE_WORDS[tone]}: </span>
             {title}
-          </p>
+          </Title>
         )}
         {children && <div className="bf-callout__text">{title === undefined && <span className="bf-sr-only">{TONE_WORDS[tone]}: </span>}{children}</div>}
         {actions && <div className="bf-callout__actions">{actions}</div>}
