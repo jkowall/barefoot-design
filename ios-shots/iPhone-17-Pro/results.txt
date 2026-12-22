@@ -1,0 +1,14 @@
+== iPhone-17-Pro, exit 0
+Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' started.
+FRAMES app-after screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 243.0, 360.0, 212.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, 66.0, 101.0, 34.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' passed (16.609 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' started.
+FRAMES app-before screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 129.0, 360.0, 214.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, -48.0, 101.0, 35.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' passed (15.443 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' started.
+FRAMES safari-after screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 211.0, 360.0, 212.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, 34.0, 101.0, 33.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' passed (35.236 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' started.
+FRAMES safari-before screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 144.0, 360.0, 214.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, -33.0, 101.0, 35.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' passed (25.209 seconds).
+** TEST EXECUTE SUCCEEDED **

@@ -1,0 +1,14 @@
+== iPhone-SE-3rd-generation, exit 0
+Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' started.
+FRAMES app-after screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 111.0, 333.0, 212.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -66.0, 101.0, 33.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' passed (15.778 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' started.
+FRAMES app-before screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 63.0, 333.0, 213.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -114.0, 101.0, 35.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' passed (15.367 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' started.
+FRAMES safari-after screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 79.0, 333.0, 212.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -98.0, 101.0, 34.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' passed (34.340 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' started.
+FRAMES safari-before screen=(0.0, 0.0, 375.0, 667.0) notes=(21.0, 57.0, 333.0, 213.0) keyboard=(0.0, 451.0, 375.0, 216.0) title=(21.0, -120.0, 101.0, 34.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' passed (25.152 seconds).
+** TEST EXECUTE SUCCEEDED **

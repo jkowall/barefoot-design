@@ -1,0 +1,134 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "E42CCB96-6F25-4C5B-BFE0-CA08379CBD70.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "app-after-3-typed_0_FC5D8524-C2F0-46B4-B5AD-ED19CCE47751.png",
+        "timestamp" : 1797983052.374
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "AA2D4E36-AD5A-4FC3-A9D0-26C10C31210B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "app-after-2-keyboard_0_A9B35DBF-DB0D-49A2-BA45-835AED99E4DF.png",
+        "timestamp" : 1797983050.384
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "7BFF3E41-AEB9-440B-BB7E-B9DE87FC5014.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "app-after-1-open_0_275A6D81-8510-4828-A193-6A8E08F782E1.png",
+        "timestamp" : 1797983045.588
+      }
+    ],
+    "testIdentifier" : "KeyboardTests/testAppAfter()",
+    "testIdentifierURL" : "test://com.apple.xcode/KeyboardCheck/KeyboardUITests/KeyboardTests/testAppAfter"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "869E7D08-9AD7-4701-A9E3-9FF570D1774B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "app-before-3-typed_0_EF32C00C-5123-4277-898C-0AFC3950433E.png",
+        "timestamp" : 1797983068.166
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "FE111528-08C5-4329-994D-0C4FE456F6ED.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "app-before-2-keyboard_0_4C1B8DC9-108A-4413-8731-F2971E7DA147.png",
+        "timestamp" : 1797983066.141
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "BD6B1917-92AC-49DE-87B9-4A3683608C4A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "app-before-1-open_0_7476FD8E-0225-45C2-8232-D169D2D33620.png",
+        "timestamp" : 1797983061.449
+      }
+    ],
+    "testIdentifier" : "KeyboardTests/testAppBefore()",
+    "testIdentifierURL" : "test://com.apple.xcode/KeyboardCheck/KeyboardUITests/KeyboardTests/testAppBefore"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "BEC57EA8-68D2-44CE-A881-34F102DD6E25.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "safari-after-3-typed_0_9390AB11-B9EA-45BB-B5CC-7C1286117BB1.png",
+        "timestamp" : 1797983103.386
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "9274D1EB-6131-4F3A-885A-1C00CE0DC194.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "safari-after-2-keyboard_0_17CB58AE-BFF8-4F99-A62C-62F4B75BABEC.png",
+        "timestamp" : 1797983101.254
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "815CD128-BA85-4071-B6AF-BBF9613812DA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "safari-after-1-open_0_88D2FE00-3434-40F5-BE71-5CA63047A490.png",
+        "timestamp" : 1797983085.696
+      }
+    ],
+    "testIdentifier" : "KeyboardTests/testSafariAfter()",
+    "testIdentifierURL" : "test://com.apple.xcode/KeyboardCheck/KeyboardUITests/KeyboardTests/testSafariAfter"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "35BA815C-B312-4983-84B8-62F1A10548EC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "safari-before-3-typed_0_A212B9F8-B971-4BB1-94FC-4D2DD1E2C94A.png",
+        "timestamp" : 1797983128.603
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "C3274C95-565C-49E7-B0D0-5FF93C06853B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "safari-before-2-keyboard_0_698AEB8C-3023-42CF-9C67-C0EEBFA3C9BD.png",
+        "timestamp" : 1797983126.755
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "F953DE8B-DF9E-463F-AFCD-5709CF602D52",
+        "deviceName" : "Keyboard check iPhone-17-Pro",
+        "exportedFileName" : "72FCC9ED-9CC1-4D00-A2FD-7DBF3333B1D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "safari-before-1-open_0_A33AD5B4-6FC0-451F-831C-D5D27B0A6DC6.png",
+        "timestamp" : 1797983121.515
+      }
+    ],
+    "testIdentifier" : "KeyboardTests/testSafariBefore()",
+    "testIdentifierURL" : "test://com.apple.xcode/KeyboardCheck/KeyboardUITests/KeyboardTests/testSafariBefore"
+  }
+]
