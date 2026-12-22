@@ -33,9 +33,11 @@ export interface MenuItem {
 export interface MenuProps {
   readonly label: string;
   readonly head?: ReactNode;
-  readonly items: readonly MenuItem[];
+  /** Leave it out for a menu that holds only its children, such as the app switcher alone. */
+  readonly items?: readonly MenuItem[];
   readonly children?: ReactNode;
-  /** "inline" (the default) stands where it is put. "modal" opens over the page: a sheet on phones, a panel at the top right from 600 px. */
+  /** "inline" (the default) stands where it is put. "modal" opens over the page: a sheet on phones, a panel at the top right from 600 px.
+   * On a page with a centered column, set --bf-page-max to the column's width, so that the panel stands at its edge. */
   readonly presentation?: "inline" | "modal";
   /** For "modal": whether it is open, and what closes it (Escape, the close button, or a press outside). */
   readonly open?: boolean;
@@ -59,7 +61,7 @@ function MenuRow({ item }: { readonly item: MenuItem }) {
 }
 
 /** The menu at the end of the navigation. Its header, items and footer are the app's own. */
-export function Menu({ label, head, items, children, presentation = "inline", open = false, onClose }: MenuProps) {
+export function Menu({ label, head, items = [], children, presentation = "inline", open = false, onClose }: MenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -76,9 +78,11 @@ export function Menu({ label, head, items, children, presentation = "inline", op
           {presentation === "modal" && <IconButton icon={<CloseIcon />} label="Close" onClick={onClose} variant="quiet" />}
         </header>
       )}
-      <ul className="bf-menu__list">
-        {items.map((item) => <li key={item.title}><MenuRow item={item} /></li>)}
-      </ul>
+      {items.length > 0 && (
+        <ul className="bf-menu__list">
+          {items.map((item) => <li key={item.title}><MenuRow item={item} /></li>)}
+        </ul>
+      )}
       {children && <div className="bf-menu__foot">{children}</div>}
     </>
   );

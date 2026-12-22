@@ -8,6 +8,11 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 - `AvatarButton`, a round button with a person's initials that opens their menu, with `Avatar` for the disc alone and `initialsOf` for the letters.
 - `href` on a `Menu` item, which makes its row a real link. With `external` it opens in a new tab.
+- `--bf-page-max`, which an app with a centered page sets to its width, so that the modal `Menu` opens at the page's edge. `--bf-menu-top` sets how far down it opens.
+
+### Fixed
+
+- A `Menu` without items leaves no gap and no second line. `items` can now be left out.
 
 ## [0.1.0] - 2026-12-22
 

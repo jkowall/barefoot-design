@@ -13,6 +13,12 @@ const query = new URLSearchParams(window.location.search);
 /** Stands in for the badges, which stay with each app. */
 const BADGE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4a5a57"/></svg>')}`;
 
+const FAMILY = [
+  { name: "Barefoot Choptima", short: "Choptima", does: "Checklist", badge: BADGE, href: "#choptima" },
+  { name: "Barefoot Blender", short: "Blender", does: "Gas blending", badge: BADGE, href: "#blender" },
+  { name: "Barefoot Planner", short: "Planner", does: "Dive planning", badge: BADGE },
+];
+
 const TONES: readonly (readonly [StatusTone, string])[] = [
   ["pending", "Pending"], ["active", "Now"], ["confirmed", "Done, 9:41 AM"], ["caution", "Skipped"], ["alert", "Out of range"], ["info", "Not calculated yet"], ["neutral", "3 of 12"],
 ];
@@ -38,6 +44,7 @@ export function Gallery() {
   const [app, setApp] = useState<App>((query.get("app") as App | null) ?? "choptima");
   const [dialog, setDialog] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [apps, setApps] = useState(false);
   const [oxygen, setOxygen] = useState("18");
   const [gas, setGas] = useState("air");
   const [mixed, setMixed] = useState(true);
@@ -116,20 +123,17 @@ export function Gallery() {
       </Section>
 
       <Section title="Menu, dialog and empty state">
-        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button></div>
+        <div className="g-row"><AvatarButton label="Open Sam Rivera's menu" name="Sam Rivera" onClick={() => setMenu(true)} /><AvatarButton attention label="Open the menu: sync needs you" onClick={() => setMenu(true)} /><Avatar large name="Sam Rivera" /><Button onClick={() => setMenu(true)}>Open the menu</Button><Button onClick={() => setApps(true)}>Open the apps</Button><Button onClick={() => setDialog(true)}>Open the dialog</Button></div>
         <div className="g-grid">
           <Menu head={<strong>Barefoot</strong>} items={menuItems} label="Sample menu">
-            <AppSwitcher apps={[
-              { name: "Barefoot Choptima", short: "Choptima", does: "Checklist", badge: BADGE, href: "#choptima" },
-              { name: "Barefoot Blender", short: "Blender", does: "Gas blending", badge: BADGE, href: "#blender" },
-              { name: "Barefoot Planner", short: "Planner", does: "Dive planning", badge: BADGE },
-            ]} />
+            <AppSwitcher apps={FAMILY} />
           </Menu>
           <EmptyState action={<Button>Add a tank</Button>} icon={<ScrubberIcon />} title="No tanks yet">Tanks you save appear here.</EmptyState>
         </div>
       </Section>
 
       <Menu head={<strong>Barefoot</strong>} items={menuItems} label="Menu" onClose={() => setMenu(false)} open={menu} presentation="modal" />
+      <Menu head={<strong>Barefoot apps</strong>} label="Barefoot apps" onClose={() => setApps(false)} open={apps} presentation="modal"><AppSwitcher apps={FAMILY} /></Menu>
       <ConfirmDialog body="The tank was analyzed again. The plan is worked out again with the new mix." confirmLabel="Update the plan" onCancel={() => setDialog(false)} onConfirm={() => setDialog(false)} open={dialog} title="Update the tank in this plan?" />
     </main>
   );

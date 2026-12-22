@@ -17,6 +17,10 @@
 .bf-menu__head { min-width: 0; flex: 1; }
 .bf-menu__foot { padding: var(--bf-space-4) var(--bf-space-5) calc(var(--bf-space-4) + env(safe-area-inset-bottom)); border-top: 1px solid var(--bf-line); }
 
+/* With no rows between them, the line under the header is enough. */
+.bf-menu__top + .bf-menu__foot,
+.bf-menu__foot:first-child { border-top: 0; }
+
 .bf-menu__list { margin: 0; padding: var(--bf-space-2) 0; list-style: none; }
 .bf-menu__item {
   display: flex;
@@ -53,10 +57,12 @@
 
 @media (min-width: 600px) {
   .bf-menu {
-    --bf-menu-top: 66px;
+    /* Where the button is: --bf-menu-top is the bar's height, and --bf-page-max the width of a centered page. */
+    --bf-menu-from-top: var(--bf-menu-top, 66px);
+    --bf-menu-from-right: calc((100% - var(--bf-page-max, 100%)) / 2 + var(--bf-content-pad));
     width: 22rem;
-    max-height: calc(100svh - var(--bf-menu-top) - env(safe-area-inset-top) - var(--bf-space-4));
-    margin: calc(var(--bf-menu-top) + env(safe-area-inset-top)) max(var(--bf-content-pad), env(safe-area-inset-right)) auto auto;
+    max-height: calc(100svh - var(--bf-menu-from-top) - env(safe-area-inset-top) - var(--bf-space-4));
+    margin: calc(var(--bf-menu-from-top) + env(safe-area-inset-top)) max(var(--bf-menu-from-right), var(--bf-content-pad), env(safe-area-inset-right)) auto auto;
     border-bottom: 1px solid var(--bf-line-strong);
     border-radius: 14px;
   }

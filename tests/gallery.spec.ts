@@ -58,6 +58,35 @@ test("opens the menu from the initials, and gives a row with an address a real l
   await expect(initials).toBeFocused();
 });
 
+test("stands the menu at the edge of a centered page, and at the window's edge without one", async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 800 });
+  await page.goto("/");
+  const menu = page.getByRole("dialog", { name: "Menu", exact: true });
+  const fromRight = async () => {
+    await page.getByRole("button", { name: "Open the menu", exact: true }).click();
+    const box = await menu.boundingBox();
+    const width = await page.evaluate(() => document.documentElement.clientWidth);
+    await page.keyboard.press("Escape");
+    return Math.round(width - (box?.x ?? 0) - (box?.width ?? 0));
+  };
+  const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bf-content-pad")));
+  expect(Math.abs(await fromRight() - pad)).toBeLessThanOrEqual(1);
+  const width = await page.evaluate(() => { document.documentElement.style.setProperty("--bf-page-max", "900px"); return document.documentElement.clientWidth; });
+  expect(Math.abs(await fromRight() - ((width - 900) / 2 + pad))).toBeLessThanOrEqual(1);
+  // A window narrower than the page keeps the panel inside it.
+  await page.setViewportSize({ width: 700, height: 800 });
+  expect(await fromRight()).toBeGreaterThanOrEqual(0);
+});
+
+test("leaves no empty list or second line in a menu that holds only the apps", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open the apps" }).click();
+  const menu = page.getByRole("dialog", { name: "Barefoot apps" });
+  await expect(menu.locator(".bf-menu__list")).toHaveCount(0);
+  await expect(menu.locator(".bf-menu__foot")).toHaveCSS("border-top-width", "0px");
+  await expect(menu.getByRole("link", { name: /Choptima/ })).toBeVisible();
+});
+
 test("opens a confirmation on Cancel, so a stray Enter changes nothing", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open the dialog" }).click();
