@@ -4,6 +4,8 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 ### Added
 
 - `AvatarButton`, a round button with a person's initials that opens their menu, with `Avatar` for the disc alone and `initialsOf` for the letters.
@@ -45,5 +47,6 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 - React components for buttons, fields, warnings, dialogs, navigation, the menu and the app switcher.
 - A gallery that shows every component in every theme and accent.
 
-[Unreleased]: https://github.com/jkowall/barefoot-design/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/jkowall/barefoot-design/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/jkowall/barefoot-design/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jkowall/barefoot-design/releases/tag/v0.1.0

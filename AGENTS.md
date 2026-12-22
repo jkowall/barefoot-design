@@ -10,7 +10,7 @@ Before planning, reviewing, or editing, read this file and `design.md` from disk
 
 The package holds what the apps share: colors for two themes, type, spacing, an accent for each app, and React components for buttons, fields, warnings, dialogs, navigation and menus. An app's badge, its places in the navigation and its main screen stay in that app.
 
-Version 0.1.0 is a first version. It is on npm, and no app uses it yet. Never describe a planned item as existing in code, comments, tests, or documentation. What is not settled is listed under "Still open" in `design.md`.
+The package is on npm, and no app uses it yet. Never describe a planned item as existing in code, comments, tests, or documentation. What is not settled is listed under "Still open" in `design.md`.
 
 ## Technology
 
