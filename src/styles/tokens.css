@@ -7,7 +7,7 @@
    A screen has two parts: the stage, which carries the picture of the unit and the screen's title,
    and the panel, where the diver reads and types.
 
-   Color meaning is a safety rule (README.md):
+   Color meaning is a safety rule (design.md):
    red     brand chrome in Choptima, and failed, out-of-range or impossible states; never on a button
    accent  the app's own color (accents.css): the active step or item, timers, and the primary action
    green   the diver confirmed it; nothing turns green on its own

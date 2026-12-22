@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Design rules
+    url: https://github.com/jkowall/barefoot-design/blob/main/design.md
+    about: What each color means and how the components are used.
+  - name: Report a security problem
+    url: https://github.com/jkowall/barefoot-design/security/advisories/new
+    about: Report it privately. Do not open a public issue for a security problem.
