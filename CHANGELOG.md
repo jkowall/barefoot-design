@@ -4,6 +4,8 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
 ### Fixed
 
 - A long number in a `NumberRow` is never cut off. Its digits get smaller, and when that isn't enough, the fields of the row stand one below the other.
