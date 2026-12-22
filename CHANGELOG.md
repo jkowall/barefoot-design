@@ -8,6 +8,6 @@ All notable changes to the shared Barefoot design package are recorded here, wri
 
 - Colors for the Dark and Sunlight themes, with type, spacing and sizes, taken from Barefoot Choptima.
 - An accent for each app: gold for Choptima, pale water blue for Blender, sand for Planner.
-- A blue for planned stops and ceilings, for fills and marks only.
+- A blue for planned stops, for fills and marks only.
 - React components for buttons, fields, warnings, dialogs, navigation, the menu and the app switcher.
 - A gallery that shows every component in every theme and accent.

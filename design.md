@@ -29,7 +29,7 @@ A new accent must be at least 10 OKLab units (x100) from green, violet, red and 
 - No button is red. Planner's red delete buttons become a neutral outline with a bin.
 - Amber and yellow are not warnings here: they sit too close to gold. Blender's yellow and Planner's amber become violet.
 - Tell gases apart by name, shade and pattern. No gas has a color, because green already means confirmed.
-- A planned stop or a ceiling is blue (`bf-planned`), never amber, a state color or the accent. Fills and marks only, never text, and always with a label. It stands on `bf-bg`, `bf-surface-1` and `bf-surface-2`: on surface 3 and the stage it is too dim. In one chart, don't pair it with `bf-series-4` in Dark or `bf-series-1` in Sunlight, which are the closest to it.
+- A planned stop is blue (`bf-planned`), never amber, a state color or the accent. Fills and marks only, never text, and always with a label. It stands on `bf-bg`, `bf-surface-1` and `bf-surface-2`: on surface 3 and the stage it is too dim. In one chart, don't pair it with `bf-series-4` in Dark or `bf-series-1` in Sunlight, which are the closest to it. A ceiling is not a planned stop: draw it in `bf-text` with a label.
 - Never say "safe", "good" or "pass". Say what was measured or worked out, and the limit.
 
 ## Dark and Sunlight
