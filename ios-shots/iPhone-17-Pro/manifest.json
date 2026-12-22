@@ -3,39 +3,39 @@
     "attachments" : [
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "ABC02CD9-EF36-45C4-A536-512A49E930DC.png",
+        "exportedFileName" : "B0453CEF-33B8-448B-AFBA-5B757607F8FB.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-after-4-dragged_0_0A9CCB8E-3955-419F-B34C-9067E06F7153.png",
-        "timestamp" : 1797983535.817
+        "suggestedHumanReadableName" : "app-after-4-dragged_0_70E0BB7B-15E5-4292-9D9D-2BCC8C20E324.png",
+        "timestamp" : 1797983770.91
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5595C17E-CD86-42C9-83AC-332E3635F614.png",
+        "exportedFileName" : "05BF3F57-31A5-4E11-AB24-ACBE596D5AE5.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-after-3-typed_0_5E8D9D2A-235C-493E-9836-ABEB878450CE.png",
-        "timestamp" : 1797983532.864
+        "suggestedHumanReadableName" : "app-after-3-typed_0_DEAA86DC-6176-4C9B-8723-D63736FB92C4.png",
+        "timestamp" : 1797983767.78
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "9080010E-897E-4468-B7D7-5097E696F3B0.png",
+        "exportedFileName" : "3DCD33F8-C5F6-4490-A0F3-5985AEE914CE.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-after-2-keyboard_0_B6708A10-F844-43D8-B63F-FBB431FA5815.png",
-        "timestamp" : 1797983530.926
+        "suggestedHumanReadableName" : "app-after-2-keyboard_0_DCDE2E52-27CE-4060-8BA4-000440BFE387.png",
+        "timestamp" : 1797983765.696
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "B0126861-EA4D-463B-821E-1D7458524FE0.png",
+        "exportedFileName" : "EE360136-D771-45E4-9ACE-E03A40CEF062.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-after-1-open_0_091113C4-E363-4D1E-A756-B460AE067E49.png",
-        "timestamp" : 1797983526.169
+        "suggestedHumanReadableName" : "app-after-1-open_0_0DBC70FF-FD0C-4262-9537-F70728A412B7.png",
+        "timestamp" : 1797983760.743
       }
     ],
     "testIdentifier" : "KeyboardTests/testAppAfter()",
@@ -45,39 +45,39 @@
     "attachments" : [
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "24950FAC-3FC3-4DA0-B633-19947536A6FB.png",
+        "exportedFileName" : "F7B40B15-D0C9-4360-B5A9-FD53EFBFE0C2.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-before-4-dragged_0_2CB494A1-31E1-43C9-8D8D-AFE5DB2EB818.png",
-        "timestamp" : 1797983556.933
+        "suggestedHumanReadableName" : "app-before-4-dragged_0_A1F98D49-ADB6-4158-A88F-98DECA808BE9.png",
+        "timestamp" : 1797983794.933
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "6E606C91-6F83-4AE2-9316-A14C8BBC1A58.png",
+        "exportedFileName" : "CCF7CF63-9DEF-4B98-810F-8EE1A079E7C9.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-before-3-typed_0_CFA8EE64-183B-43B5-8ACE-A1EAF07AAE9D.png",
-        "timestamp" : 1797983552.914
+        "suggestedHumanReadableName" : "app-before-3-typed_0_A2345DE1-CC48-4D80-9C27-D73DE1A5C8C3.png",
+        "timestamp" : 1797983790.038
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "51AA1EBE-1B63-482A-B4F1-373E3882EA1A.png",
+        "exportedFileName" : "0D9D331B-6715-4E53-A570-7916D735785C.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-before-2-keyboard_0_F3DD3F25-26B2-4224-9491-2F619F377D44.png",
-        "timestamp" : 1797983550.855
+        "suggestedHumanReadableName" : "app-before-2-keyboard_0_2BB41345-8FBA-438F-8476-2A4332D45086.png",
+        "timestamp" : 1797983787.144
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "E3653F69-8561-4580-9065-0B5319E23470.png",
+        "exportedFileName" : "FB1825B3-FCFD-4EF7-A3D0-C0A44FA1055B.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "app-before-1-open_0_AE7BCEC3-710D-4725-9740-E770582CB91F.png",
-        "timestamp" : 1797983545.661
+        "suggestedHumanReadableName" : "app-before-1-open_0_5FC17F4F-C822-4E0B-AEE2-BF0C6F08258F.png",
+        "timestamp" : 1797983781.92
       }
     ],
     "testIdentifier" : "KeyboardTests/testAppBefore()",
@@ -87,354 +87,39 @@
     "attachments" : [
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "AB9F3CAF-AA55-452E-9DFA-24FD64F3BCE5.txt",
+        "exportedFileName" : "B40DA13D-24F7-41D3-813B-35E20CC7094F.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.apple_0_266DE542-42D9-4CDA-AFF2-28B45B8B2F58.mobilesafari",
-        "timestamp" : 1797983605.768
+        "suggestedHumanReadableName" : "safari-after-4-dragged_0_417F5449-26F3-4820-810F-59F5A2689427.png",
+        "timestamp" : 1797983824.907
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "40CE8F8A-F477-4519-87AC-B89C4A33D426",
+        "exportedFileName" : "F99096F1-7AB4-4FC5-8E0A-3973269AD9E2.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 06.53.25 PM",
-        "timestamp" : 1797983605.768
+        "suggestedHumanReadableName" : "safari-after-3-typed_0_42539775-CE5F-45C4-9CF9-69C5C5EECAD6.png",
+        "timestamp" : 1797983822.24
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "FCEBE763-73AE-45EB-844B-236562C47E9F.png",
+        "exportedFileName" : "2445D1C3-C707-4BD8-8BA3-66B72DB2F212.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "safari-after-2-keyboard_0_42D56348-43AD-466A-9BD2-8B90AB18AA16.png",
-        "timestamp" : 1797983603.476
+        "suggestedHumanReadableName" : "safari-after-2-keyboard_0_18BB11DB-5CFD-47CA-A9B9-8E4C98675F77.png",
+        "timestamp" : 1797983820.275
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "67E0ED38-C208-497D-BEAB-74DE7B2CAC0A.txt",
+        "exportedFileName" : "1B8FDE41-7895-4584-9F33-112D196B989F.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.apple_0_310480B1-6BBD-44E0-B77B-1622371BD572.mobilesafari",
-        "timestamp" : 1797983600.821
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "A6F3BDF7-E2CE-48DD-8E70-A445772C95B5",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 06.53.20 PM",
-        "timestamp" : 1797983600.821
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "BDDC0854-89B3-42BF-8B44-C3FFABB80EE9.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_BE0AB927-37ED-4455-9435-7FB5621CF231.txt",
-        "timestamp" : 1797983600.703
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "9C23533A-EDE3-484F-8D67-F1D10E41D2DD.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_541A92B5-E72B-4806-B4AC-297F2CEDE79C.txt",
-        "timestamp" : 1797983599.717
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "A0769B81-1DC9-4227-A67C-22C55D895D7F.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_AB8BB526-DF52-408C-AACC-BB571CA161D8.txt",
-        "timestamp" : 1797983598.753
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "6AAF90B4-FD8C-4056-86B0-8EE7BF8D7ADB.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_9ACDE55C-CDD1-4550-9ECE-AC6C1AEB1CA7.txt",
-        "timestamp" : 1797983597.704
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "84A8B583-9FD6-42C3-BE7A-1ADD48C5D81C.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_3AA497F9-1CD2-40EA-8E23-963054CCDD24.txt",
-        "timestamp" : 1797983596.74
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "3BBA83B8-9662-4880-8F54-6ED6BC0A2015.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_D60FEDBC-14C8-450C-988E-B76F92046BF0.txt",
-        "timestamp" : 1797983595.78
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5D8F2F10-9F92-47AB-A568-921A210D4AFC.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_33AAC789-4B98-41E4-B226-6A7969FCF827.txt",
-        "timestamp" : 1797983594.794
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "F6FCFA89-C00D-4374-9AE7-6C03ABBEB012.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_C7963BF8-0D9B-47A5-ADE5-954D354C70F9.txt",
-        "timestamp" : 1797983593.7
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "0468AAA2-4011-4039-A2B3-F0BB5FF8EC1C.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_F4EBD9F0-8D62-4C43-8348-E8FF857B9090.txt",
-        "timestamp" : 1797983592.721
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "A0C52B18-032A-4467-A7B2-1376371F9F1D.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_BD0EE310-BBA9-481F-9293-5198AD550FF8.txt",
-        "timestamp" : 1797983591.754
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "6202847B-868C-478A-96CD-71DA0739D920.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_F9F4DD19-ADD7-4B99-A417-95B16EDB7B68.txt",
-        "timestamp" : 1797983590.782
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "AAE2F14A-CAF8-46B1-AB13-F9F7439F32B3.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_9AEA44EB-19B4-4793-8B6A-3C037EAEAF40.txt",
-        "timestamp" : 1797983589.702
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5FF357BB-0576-45EC-8750-36D8DCAC3821.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_7C9D185A-EC93-409B-AD0D-2FBE52325B68.txt",
-        "timestamp" : 1797983588.735
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "D6DE4B54-BBF3-460F-992B-68866F40C242.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_BE5E0A13-4384-428A-8CC6-EDF377CB71A8.txt",
-        "timestamp" : 1797983587.763
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5CD7D13A-E12D-4D0C-85AD-918CC954832A.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_68268BE3-F8CF-4944-B974-AC4B191DEFAE.txt",
-        "timestamp" : 1797983586.713
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "BE4C0BEB-5B00-4413-BD22-BD20D7C71230",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 06.53.05 PM",
-        "timestamp" : 1797983585.253
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5D682A77-618A-43C8-99D7-7F8C3ED1C599",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-22 at 06.53.05 PM",
-        "timestamp" : 1797983585.62
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "F4AD3AD0-1C32-427A-90C0-E99B448931C7.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.apple_0_8077D47D-FED2-42BA-912E-4F6E823D11BF.mobilesafari",
-        "timestamp" : 1797983585.185
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "EBA4A377-EBAE-4595-9732-9E705FF529CB",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 06.53.05 PM",
-        "timestamp" : 1797983585.185
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "BE71C5A6-4B1D-4ECA-BFDF-C7F7DA86D581.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_9FE00533-542D-4B78-B681-19471C68387D.txt",
-        "timestamp" : 1797983585.116
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "1ABDF5C5-DAC4-46FD-BA7F-8B5327964AB2.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_9A097A36-1631-43F5-9BA2-27422839856F.txt",
-        "timestamp" : 1797983584.171
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "C765D871-59ED-45F4-A1E2-CD66DD605D31.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_513E044C-54A7-4168-B5A5-D47CA0E504AA.txt",
-        "timestamp" : 1797983583.13
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "3CA9FCBE-D1D6-4FFE-8A76-5A06E218F4A0.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_AD25EE4A-6987-4700-8A28-2E9AA11CBCC7.txt",
-        "timestamp" : 1797983582.168
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "8A44C3B3-48D3-4542-99B2-46D2DFF5BE52.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_576FBA3C-3518-4C84-991A-071392E99816.txt",
-        "timestamp" : 1797983581.12
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "98DEAE16-24E0-4786-840F-FD2211154BBE.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_72EEC2C6-0208-4F1C-B806-098633DDC907.txt",
-        "timestamp" : 1797983580.159
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "55E6F1D8-8A1D-4948-8EF7-D898E1D89848.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_B02D69D1-E136-47EA-A3D1-F2BA368F5F48.txt",
-        "timestamp" : 1797983579.191
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "4D923A15-733F-40E6-8542-A8B1DBFDB95C.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_B74FF7C9-6AD1-4DA2-A1C9-48E73591E799.txt",
-        "timestamp" : 1797983578.14
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "28A5DF96-A660-4D39-A41A-9A209CF6EC19.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_0D15D97C-992D-4C59-B552-BBDE52837B37.txt",
-        "timestamp" : 1797983577.186
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "425CD36A-0DFF-4395-B587-2467ABEE61F4.txt",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Debug description for `Keyboard (First Match)`_0_12ED2816-3E21-46CD-9581-49469803C360.txt",
-        "timestamp" : 1797983576.141
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "BB412F03-A661-4B8D-B5C5-7D28ABA21649",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Synthesized Event 2026-12-22 at 06.52.55 PM",
-        "timestamp" : 1797983575.082
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "6FDF7D2F-0789-489E-8964-7ADB71981959.png",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "safari-after-1-open_0_155BC878-225F-490F-B4EE-4282432D5CEE.png",
-        "timestamp" : 1797983574.655
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5B358A9C-4A1C-41E1-8E8B-AEE79F3FE6F0.mp4",
-        "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "Screen Recording 2026-12-22 at 06.52.37 PM.mp4",
-        "timestamp" : 1797983557.344
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "BB006654-2F93-4A60-99CB-D442F0ECF10D.txt",
-        "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "App UI hierarchy for com.apple_0_B9129CFA-B791-40CB-A26B-D9E1A65F9667.mobilesafari",
-        "timestamp" : 1797983605.875
-      },
-      {
-        "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
-        "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "8EA4D9AD-DA5B-43D9-8FD5-F8AC578975DF",
-        "isAssociatedWithFailure" : true,
-        "suggestedHumanReadableName" : "UI Snapshot 2026-12-22 at 06.53.25 PM",
-        "timestamp" : 1797983605.875
+        "suggestedHumanReadableName" : "safari-after-1-open_0_3F6B224C-97AE-43ED-915E-320DA1A1494F.png",
+        "timestamp" : 1797983814.701
       }
     ],
     "testIdentifier" : "KeyboardTests/testSafariAfter()",
@@ -444,39 +129,39 @@
     "attachments" : [
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "9DD1C7BA-065C-4FB7-B3F3-6D6B44E37B37.png",
+        "exportedFileName" : "2769EC83-975E-466A-8FE8-9AA1190E9F14.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "safari-before-4-dragged_0_4E8A0F9D-9B64-4EFD-82F0-D44FEF536CA4.png",
-        "timestamp" : 1797983634.406
+        "suggestedHumanReadableName" : "safari-before-4-dragged_0_E6C8150C-DDA6-48F6-8380-FFF36FC991F7.png",
+        "timestamp" : 1797983854.614
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "16514157-2FF9-495F-AD1E-8E7AAEC6E273.png",
+        "exportedFileName" : "22367A11-F052-4BA5-9B4D-1372DEE7A246.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "safari-before-3-typed_0_C6510435-D978-4CBB-8FEB-F5A50F046BC9.png",
-        "timestamp" : 1797983630.762
+        "suggestedHumanReadableName" : "safari-before-3-typed_0_04EE58C2-FD9A-4F3B-8B51-EC99B3F7FF53.png",
+        "timestamp" : 1797983850.494
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "D9EC6F8F-226D-4D5E-B2F7-69525A762901.png",
+        "exportedFileName" : "3BCA128F-80CD-4945-A077-ADD55CF2D95B.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "safari-before-2-keyboard_0_F6F50565-FB72-4829-B420-5BDB0813C090.png",
-        "timestamp" : 1797983629.039
+        "suggestedHumanReadableName" : "safari-before-2-keyboard_0_9914A88F-17F9-4461-8BF7-71187E19F929.png",
+        "timestamp" : 1797983848.789
       },
       {
         "configurationName" : "Test Scheme Action",
-        "deviceId" : "0A7D00E3-4334-44E1-914C-1291EA355A4F",
+        "deviceId" : "D9A828DC-9773-47B7-A486-C73F80B81E7A",
         "deviceName" : "Keyboard check iPhone-17-Pro",
-        "exportedFileName" : "5FEDA019-9C4E-42B6-BB44-A9CB44442ABD.png",
+        "exportedFileName" : "CB0A3273-1E8A-4925-89F1-F1A7BB1EE583.png",
         "isAssociatedWithFailure" : false,
-        "suggestedHumanReadableName" : "safari-before-1-open_0_6132319B-8D98-4D80-858F-C14EF2E86152.png",
-        "timestamp" : 1797983623.812
+        "suggestedHumanReadableName" : "safari-before-1-open_0_4F6DB360-F3EE-4E64-B846-A8A1387F70D2.png",
+        "timestamp" : 1797983843.501
       }
     ],
     "testIdentifier" : "KeyboardTests/testSafariBefore()",

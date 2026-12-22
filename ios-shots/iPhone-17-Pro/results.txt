@@ -1,21 +1,23 @@
-== iPhone-17-Pro, exit 65
+== iPhone-17-Pro, exit 0
 Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' started.
 FRAMES app-after screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 140.0, 360.0, 212.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, -37.0, 101.0, 34.0)
 SAVE app-after typed=(21.0, 371.0, 360.0, 49.0)
 SAVE app-after dragged=(21.0, 338.0, 360.0, 49.0) keyboard=(0.0, 583.0, 402.0, 233.0)
-Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' passed (21.392 seconds).
+Test Case '-[KeyboardUITests.KeyboardTests testAppAfter]' passed (20.146 seconds).
 Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' started.
 FRAMES app-before screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 129.0, 360.0, 214.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, -48.0, 101.0, 35.0)
 SAVE app-before typed=(21.0, 361.0, 360.0, 49.0)
-SAVE app-before dragged=(21.0, 304.0, 360.0, 50.0) keyboard=(0.0, 583.0, 402.0, 233.0)
-Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' passed (21.108 seconds).
+SAVE app-before dragged=(21.0, 305.0, 360.0, 48.0) keyboard=(0.0, 583.0, 402.0, 233.0)
+Test Case '-[KeyboardUITests.KeyboardTests testAppBefore]' passed (24.110 seconds).
 Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' started.
-/var/folders/5v/nr54qrm119ngxl8r6j486dd80000gn/T/tmp.MqgCY92IFY/barefoot-design/ios-check/UITests/KeyboardTests.swift:33: error: -[KeyboardUITests.KeyboardTests testSafariAfter] : XCTAssertTrue failed - no keyboard
-/var/folders/5v/nr54qrm119ngxl8r6j486dd80000gn/T/tmp.MqgCY92IFY/barefoot-design/ios-check/UITests/KeyboardTests.swift:36: error: -[KeyboardUITests.KeyboardTests testSafariAfter] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Keyboard`, given input App element pid: 20459
-Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' failed (48.784 seconds).
+SAVE safari-after closed Safari's tip
+FRAMES safari-after screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 140.0, 360.0, 212.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, -37.0, 101.0, 33.0)
+SAVE safari-after typed=(21.0, 371.0, 360.0, 49.0)
+SAVE safari-after dragged=(21.0, 306.0, 360.0, 49.0) keyboard=(0.0, 583.0, 402.0, 233.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariAfter]' passed (29.764 seconds).
 Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' started.
 FRAMES safari-before screen=(0.0, 0.0, 402.0, 874.0) notes=(21.0, 144.0, 360.0, 214.0) keyboard=(0.0, 583.0, 402.0, 233.0) title=(21.0, -33.0, 101.0, 35.0)
 SAVE safari-before typed=(21.0, 376.0, 360.0, 49.0)
-SAVE safari-before dragged=(21.0, 306.0, 360.0, 50.0) keyboard=(0.0, 583.0, 402.0, 233.0)
-Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' passed (28.559 seconds).
-** TEST EXECUTE FAILED **
+SAVE safari-before dragged=(21.0, 307.0, 360.0, 48.0) keyboard=(0.0, 583.0, 402.0, 233.0)
+Test Case '-[KeyboardUITests.KeyboardTests testSafariBefore]' passed (29.634 seconds).
+** TEST EXECUTE SUCCEEDED **

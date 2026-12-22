@@ -26,6 +26,9 @@ final class KeyboardTests: XCTestCase {
     let notes = app.webViews.textViews.matching(NSPredicate(format: "label CONTAINS 'Notes'")).firstMatch
     XCTAssertTrue(notes.waitForExistence(timeout: 60), app.debugDescription)
     sleep(4)
+    // A new simulator's Safari shows a tip that can cover the field and take the taps meant for it.
+    let closeTip = app.otherElements["TipView"].buttons["Close"].firstMatch
+    if closeTip.exists { closeTip.tap(); sleep(1); print("SAVE \(name) closed Safari's tip") }
     keep("\(name)-1-open")
     notes.tap()
     let keyboard = app.keyboards.firstMatch
