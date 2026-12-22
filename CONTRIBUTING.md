@@ -47,7 +47,7 @@ npm run test:ui
 
 ## Releases
 
-1. On a branch, set the version with `npm version x.y.z --no-git-tag-version`. The first release skips this, because `package.json` already says 0.1.0. In `CHANGELOG.md`, move the `Unreleased` entries under `## [x.y.z] - YYYY-MM-DD` and leave an empty `Unreleased` section above it. The owner merges the pull request.
+1. On a branch, set the version with `npm version x.y.z --no-git-tag-version`. In `CHANGELOG.md`, move the `Unreleased` entries under `## [x.y.z] - YYYY-MM-DD` and leave an empty `Unreleased` section above it. The owner merges the pull request.
 2. The owner tags the merge commit with a signed tag, `git tag -s vx.y.z -m "Barefoot Design x.y.z"`, and pushes it.
 3. The [release workflow](.github/workflows/release.yml) checks the signature, the version and the changelog, runs `npm run check`, and makes the GitHub release.
 
