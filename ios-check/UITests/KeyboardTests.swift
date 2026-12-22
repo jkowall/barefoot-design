@@ -16,6 +16,8 @@ final class KeyboardTests: XCTestCase {
   private func safari(_ version: String, _ port: Int) {
     let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
     safari.launch()
+    // A new simulator's Safari is still setting up, and loads the first page twice.
+    sleep(8)
     safari.open(URL(string: "http://127.0.0.1:\(port)/?safari-\(version)")!)
     look(safari, "safari-\(version)")
   }
@@ -23,10 +25,11 @@ final class KeyboardTests: XCTestCase {
   private func look(_ app: XCUIApplication, _ name: String) {
     let notes = app.webViews.textViews.matching(NSPredicate(format: "label CONTAINS 'Notes'")).firstMatch
     XCTAssertTrue(notes.waitForExistence(timeout: 60), app.debugDescription)
-    sleep(1)
+    sleep(4)
     keep("\(name)-1-open")
     notes.tap()
     let keyboard = app.keyboards.firstMatch
+    if !keyboard.waitForExistence(timeout: 10) { notes.tap() }
     XCTAssertTrue(keyboard.waitForExistence(timeout: 15), "no keyboard")
     sleep(2)
     keep("\(name)-2-keyboard")

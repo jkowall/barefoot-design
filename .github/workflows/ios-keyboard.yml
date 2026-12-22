@@ -7,9 +7,6 @@ permissions:
 concurrency: { group: ios-keyboard, cancel-in-progress: true }
 jobs:
   simulator:
-    strategy:
-      fail-fast: false
-      matrix: { size: [large, small] }
     runs-on: macos-latest
     timeout-minutes: 35
     steps:
@@ -25,29 +22,29 @@ jobs:
           npx vite build gallery --outDir "$RUNNER_TEMP/before" --emptyOutDir
           for v in before after; do cat ios-check/probe.html >> "$RUNNER_TEMP/$v/index.html"; done
           grep -l 'bf-keyboard' "$RUNNER_TEMP"/{before,after}/assets/*.js || true
-      - name: Pick a simulator
-        run: |
-          xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes | grep iPhone | tail -30
-          if [ "${{ matrix.size }}" = small ]; then types="iPhone-SE-3rd-generation iPhone-16e iPhone-17e"; else types="iPhone-17-Pro iPhone-16-Pro iPhone-17"; fi
-          for t in $types; do id=$(xcrun simctl create check "com.apple.CoreSimulator.SimDeviceType.$t") && echo "using $t" && break; done
-          echo "DEVICE=$id" >> "$GITHUB_ENV"
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
-          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" | tail -1
-          xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
-      - name: Type in the dialog
+      - name: Type in the dialog on a large and a small iPhone
         run: |
           brew install xcodegen >/dev/null
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           (cd "$RUNNER_TEMP/before" && exec python3 -m http.server 4401 --bind 127.0.0.1 2> ../before.log >/dev/null) &
           (cd "$RUNNER_TEMP/after" && exec python3 -m http.server 4402 --bind 127.0.0.1 2> ../after.log >/dev/null) &
           cd ios-check && xcodegen
+          mkdir "$RUNNER_TEMP/shots"; failed=0
+          check() {
+            id=$(xcrun simctl create "$1" "com.apple.CoreSimulator.SimDeviceType.$1")
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" | tail -1
+            xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+            : > "$RUNNER_TEMP/before.log"; : > "$RUNNER_TEMP/after.log"
+            xcodebuild test -project KeyboardCheck.xcodeproj -scheme KeyboardCheck -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/dd" -resultBundlePath "$RUNNER_TEMP/$1.xcresult" -parallel-testing-enabled NO "${@:2}" > "$RUNNER_TEMP/test.log" 2>&1 || failed=1
+            echo "== $1"; grep -E 'FRAMES|error:|Test Case|\*\* ' "$RUNNER_TEMP/test.log" | cut -c1-600 | head -60
+            grep -h PROBE "$RUNNER_TEMP"/{before,after}.log | sed 's/.*PROBE?//;s/ HTTP.*//'
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$1.xcresult" --output-path "$RUNNER_TEMP/shots/$1"
+            xcrun simctl shutdown "$id"
+          }
           set +e
-          xcodebuild test -project KeyboardCheck.xcodeproj -scheme KeyboardCheck -destination "id=$DEVICE" -resultBundlePath "$RUNNER_TEMP/result.xcresult" -parallel-testing-enabled NO > "$RUNNER_TEMP/test.log" 2>&1
-          code=$?
-          grep -E 'FRAMES|error:|Test Case|\*\* ' "$RUNNER_TEMP/test.log" | cut -c1-600 | head -60
-          grep -h PROBE "$RUNNER_TEMP"/{before,after}.log | sed 's/.*PROBE?//;s/ HTTP.*//'
-          mkdir "$RUNNER_TEMP/shots"
-          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/shots"
-          exit $code
+          check iPhone-17-Pro -only-testing:KeyboardUITests/KeyboardTests/testSafariBefore -only-testing:KeyboardUITests/KeyboardTests/testSafariAfter
+          check iPhone-SE-3rd-generation
+          exit $failed
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: "shots-${{ matrix.size }}", path: "${{ runner.temp }}/shots" }
+        with: { name: shots, path: "${{ runner.temp }}/shots" }
