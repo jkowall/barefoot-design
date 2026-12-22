@@ -23,7 +23,9 @@ export function useKeyboardRoom(dialogRef: RefObject<HTMLDialogElement | null>, 
       covered = now;
       dialog.style.setProperty("--bf-keyboard", `${String(covered)}px`);
       window.scrollTo(0, pageTop);
-      if (covered > 0 && dialog.contains(document.activeElement)) document.activeElement?.scrollIntoView({ block: "nearest" });
+      const field = document.activeElement;
+      // The field and its label go to the top, so that as much as possible of what follows shows, such as the save button.
+      if (covered > 0 && field && dialog.contains(field)) (field.closest(".bf-field") ?? field).scrollIntoView({ block: "start" });
     };
 
     document.addEventListener("focusin", onFocus);
