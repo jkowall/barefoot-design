@@ -1,0 +1,53 @@
+name: iPhone keyboard check
+on:
+  push:
+    branches: [claude/ios-keyboard-check]
+permissions:
+  contents: read
+concurrency: { group: ios-keyboard, cancel-in-progress: true }
+jobs:
+  simulator:
+    strategy:
+      fail-fast: false
+      matrix: { size: [large, small] }
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Build the gallery with and without the fix
+        run: |
+          npx vite build gallery --outDir "$RUNNER_TEMP/after" --emptyOutDir
+          git checkout -q origin/main -- src
+          npx vite build gallery --outDir "$RUNNER_TEMP/before" --emptyOutDir
+          for v in before after; do cat ios-check/probe.html >> "$RUNNER_TEMP/$v/index.html"; done
+          grep -l 'bf-keyboard' "$RUNNER_TEMP"/{before,after}/assets/*.js || true
+      - name: Pick a simulator
+        run: |
+          xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devicetypes | grep iPhone | tail -30
+          if [ "${{ matrix.size }}" = small ]; then types="iPhone-SE-3rd-generation iPhone-16e iPhone-17e"; else types="iPhone-17-Pro iPhone-16-Pro iPhone-17"; fi
+          for t in $types; do id=$(xcrun simctl create check "com.apple.CoreSimulator.SimDeviceType.$t") && echo "using $t" && break; done
+          echo "DEVICE=$id" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" | tail -1
+          xcrun simctl spawn "$id" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+      - name: Type in the dialog
+        run: |
+          brew install xcodegen >/dev/null
+          (cd "$RUNNER_TEMP/before" && exec python3 -m http.server 4401 --bind 127.0.0.1 2> ../before.log >/dev/null) &
+          (cd "$RUNNER_TEMP/after" && exec python3 -m http.server 4402 --bind 127.0.0.1 2> ../after.log >/dev/null) &
+          cd ios-check && xcodegen
+          set +e
+          xcodebuild test -project KeyboardCheck.xcodeproj -scheme KeyboardCheck -destination "id=$DEVICE" -resultBundlePath "$RUNNER_TEMP/result.xcresult" -parallel-testing-enabled NO > "$RUNNER_TEMP/test.log" 2>&1
+          code=$?
+          grep -E 'FRAMES|error:|Test Case|\*\* ' "$RUNNER_TEMP/test.log" | cut -c1-600 | head -60
+          grep -h PROBE "$RUNNER_TEMP"/{before,after}.log | sed 's/.*PROBE?//;s/ HTTP.*//'
+          mkdir "$RUNNER_TEMP/shots"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/shots"
+          exit $code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "shots-${{ matrix.size }}", path: "${{ runner.temp }}/shots" }

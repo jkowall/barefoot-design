@@ -1,0 +1,24 @@
+name: KeyboardCheck
+options: { bundleIdPrefix: app.barefootdive.check, deploymentTarget: { iOS: "17.0" } }
+settings: { CODE_SIGNING_ALLOWED: "NO", SWIFT_VERSION: "5.0" }
+targets:
+  KeyboardCheck:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+  KeyboardUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: KeyboardCheck }]
+    settings: { GENERATE_INFOPLIST_FILE: "YES" }
+schemes:
+  KeyboardCheck:
+    build: { targets: { KeyboardCheck: all, KeyboardUITests: [test] } }
+    test: { targets: [KeyboardUITests] }

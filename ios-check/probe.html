@@ -1,0 +1,17 @@
+<script>
+  addEventListener("load", () => setTimeout(() => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)";
+    const button = [...document.querySelectorAll("button")].find((b) => b.textContent === "Edit a tank");
+    button.scrollIntoView({ block: "center" });
+    setTimeout(() => button.click(), 500);
+    let last = "";
+    setInterval(() => {
+      const v = visualViewport, d = document.querySelector("dialog[open]"), r = d?.getBoundingClientRect(), n = d?.querySelector("textarea")?.getBoundingClientRect();
+      const now = [`run=${location.search.slice(1)}`, `inner=${innerHeight}`, `visible=${Math.round(v.height)}`, `offset=${Math.round(v.offsetTop)}`, `scrollY=${Math.round(scrollY)}`,
+        r && `dialog=${Math.round(r.top)}..${Math.round(r.bottom)}`, n && `notes=${Math.round(n.top)}..${Math.round(n.bottom)}`, d && `kb=${d.style.getPropertyValue("--bf-keyboard")}`,
+        `safeTop=${getComputedStyle(probe).paddingTop}`].filter(Boolean).join("&");
+      if (now !== last) { last = now; fetch(`/PROBE?${now}`).catch(() => {}); }
+    }, 300);
+  }, 800));
+</script>

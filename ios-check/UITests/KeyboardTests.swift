@@ -1,0 +1,45 @@
+import XCTest
+
+final class KeyboardTests: XCTestCase {
+  func testAppBefore() { app("before", 4401) }
+  func testAppAfter() { app("after", 4402) }
+  func testSafariBefore() { safari("before", 4401) }
+  func testSafariAfter() { safari("after", 4402) }
+
+  private func app(_ version: String, _ port: Int) {
+    let app = XCUIApplication()
+    app.launchEnvironment["PAGE"] = "http://127.0.0.1:\(port)/?app-\(version)"
+    app.launch()
+    look(app, "app-\(version)")
+  }
+
+  private func safari(_ version: String, _ port: Int) {
+    let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+    safari.launch()
+    safari.open(URL(string: "http://127.0.0.1:\(port)/?safari-\(version)")!)
+    look(safari, "safari-\(version)")
+  }
+
+  private func look(_ app: XCUIApplication, _ name: String) {
+    let notes = app.webViews.textViews.matching(NSPredicate(format: "label CONTAINS 'Notes'")).firstMatch
+    XCTAssertTrue(notes.waitForExistence(timeout: 60), app.debugDescription)
+    sleep(1)
+    keep("\(name)-1-open")
+    notes.tap()
+    let keyboard = app.keyboards.firstMatch
+    XCTAssertTrue(keyboard.waitForExistence(timeout: 15), "no keyboard")
+    sleep(2)
+    keep("\(name)-2-keyboard")
+    print("FRAMES \(name) screen=\(app.frame) notes=\(notes.frame) keyboard=\(keyboard.frame) title=\(app.webViews.staticTexts["Edit a tank"].firstMatch.frame)")
+    notes.typeText("Leaks at the valve")
+    sleep(1)
+    keep("\(name)-3-typed")
+  }
+
+  private func keep(_ name: String) {
+    let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    shot.name = name
+    shot.lifetime = .keepAlways
+    add(shot)
+  }
+}
