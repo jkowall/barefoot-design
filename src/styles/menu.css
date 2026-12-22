@@ -17,6 +17,10 @@
 .bf-menu__head { min-width: 0; flex: 1; }
 .bf-menu__foot { padding: var(--bf-space-4) var(--bf-space-5) calc(var(--bf-space-4) + env(safe-area-inset-bottom)); border-top: 1px solid var(--bf-line); }
 
+/* With no rows between them, the line under the header is enough. */
+.bf-menu__top + .bf-menu__foot,
+.bf-menu__foot:first-child { border-top: 0; }
+
 .bf-menu__list { margin: 0; padding: var(--bf-space-2) 0; list-style: none; }
 .bf-menu__item {
   display: flex;
@@ -53,10 +57,12 @@
 
 @media (min-width: 600px) {
   .bf-menu {
-    --bf-menu-top: 66px;
+    /* Where the button is: --bf-menu-top is the bar's height, and --bf-page-max the width of a centered page. */
+    --bf-menu-from-top: var(--bf-menu-top, 66px);
+    --bf-menu-from-right: calc((100% - var(--bf-page-max, 100%)) / 2 + var(--bf-content-pad));
     width: 22rem;
-    max-height: calc(100svh - var(--bf-menu-top) - env(safe-area-inset-top) - var(--bf-space-4));
-    margin: calc(var(--bf-menu-top) + env(safe-area-inset-top)) max(var(--bf-content-pad), env(safe-area-inset-right)) auto auto;
+    max-height: calc(100svh - var(--bf-menu-from-top) - env(safe-area-inset-top) - var(--bf-space-4));
+    margin: calc(var(--bf-menu-from-top) + env(safe-area-inset-top)) max(var(--bf-menu-from-right), var(--bf-content-pad), env(safe-area-inset-right)) auto auto;
     border-bottom: 1px solid var(--bf-line-strong);
     border-radius: 14px;
   }
@@ -66,3 +72,30 @@
 }
 
 .bf-menu--inline { width: 100%; max-width: 24rem; max-height: none; margin: 0; border-bottom: 1px solid var(--bf-line-strong); border-radius: 14px; }
+
+/* A person's initials. The disc is neutral and never a state. An app may put its own color behind them
+   with --bf-avatar-fill and --bf-avatar-ink: never red, which would read as a failure on a button. */
+.bf-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 2px solid var(--bf-avatar-edge);
+  border-radius: 50%;
+  color: var(--bf-avatar-ink, var(--bf-avatar-light));
+  background: var(--bf-avatar-fill, var(--bf-avatar-black));
+  font-family: var(--bf-font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.bf-avatar .bf-icon { width: 22px; height: 22px; }
+.bf-avatar[data-large] { width: 60px; height: 60px; font-size: 25px; }
+.bf-avatar[data-large] .bf-icon { width: 32px; height: 32px; }
+
+.bf-avatar-button { position: relative; display: inline-grid; width: var(--bf-control-h); height: var(--bf-control-h); flex: none; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.bf-avatar-button:hover .bf-avatar { border-color: var(--bf-text); }
+.bf-avatar-button__mark { position: absolute; right: 0; bottom: 0; display: grid; width: 20px; height: 20px; place-items: center; border: 2px solid var(--bf-bg); border-radius: 50%; color: var(--bf-caution-ink); background: var(--bf-caution); }
+.bf-avatar-button__mark .bf-icon { width: 12px; height: 12px; stroke-width: 2.5; }

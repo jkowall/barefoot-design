@@ -119,6 +119,14 @@ describe("accents", () => {
     }
   });
 
+  it("keeps a person's initials readable, and their disc visible on every ground", () => {
+    const disc = read(tokens, /\n:root \{([^}]*--bf-avatar-black:[^}]*)\}/);
+    expect(contrast(disc["avatar-light"], disc["avatar-black"])).toBeGreaterThanOrEqual(4.5);
+    for (const base of [dark, light]) {
+      for (const ground of ["bg", "surface-1", "stage"]) expect(Math.max(contrast(disc["avatar-edge"], base[ground]), contrast(disc["avatar-black"], base[ground])), ground).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("gives Choptima the same gold as the default", () => {
     const named = (theme: "dark" | "light") => {
       const base = read(accents, /\n:root\[data-app="choptima"\][^{]*\{([^}]*)\}/);

@@ -1,4 +1,5 @@
 /** Barefoot's shared components. Import the styles once, from "barefoot-design/styles.css". */
+export * from "./components/avatar.js";
 export * from "./components/Button.js";
 export * from "./components/controls.js";
 export * from "./components/dialog.js";
